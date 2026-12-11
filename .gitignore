@@ -4,3 +4,12 @@ edit/
 *.mov
 *.MOV
 *.mp4
+
+# vídeo de Natal: mídia fica fora do git (o repositório é público)
+natal/edicao/
+natal/musicas/
+natal/luts/
+natal/clipes_ia/*
+!natal/clipes_ia/manifest.json
+*.cube
+__pycache__/

@@ -1,0 +1,73 @@
+# Configuração do vídeo de Natal. Os scripts leem este arquivo.
+# Caminhos relativos são relativos à pasta natal/.
+
+[saida]
+largura = 3840            # 4K UHD. Use 1920 x 1080 para Full HD.
+altura = 2160
+fps = "auto"              # "auto" = mesmo fps da maioria dos vídeos da câmera (se não houver, 30)
+codec = "libx264"         # PC com placa NVIDIA: "h264_nvenc" (bem mais rápido). Também: "libx265", "hevc_nvenc"
+crf = 17                  # qualidade (menor = melhor e maior). 16-18 é ótimo para o YouTube
+preset = "medium"         # libx264: "slow" = um pouco melhor, "fast" = mais rápido
+duracao_alvo_min = 50     # duração desejada do vídeo final, em minutos
+crossfade_s = 1.5         # duração da fusão suave entre os takes
+fade_inicio_s = 2.0       # fade do preto no começo
+fade_fim_s = 4.0          # fade para o preto no final
+comecar_com = "camera"    # primeiro take do vídeo: "camera" (recomendado) ou "ia"
+
+[mistura]
+max_ia_percent = 40       # no máximo 40% do tempo com clipes de IA
+max_ia_seguidos = 2       # nunca mais de 2 clipes de IA seguidos
+
+# Ordem dos capítulos no vídeo. O id casa com "cap" do roteiro (roteiro/cenas.yaml)
+# e com o nome das subpastas da câmera (ex.: footage/mercado/...).
+# Vídeos da câmera fora dessas subpastas entram como "geral" e são espalhados por todos.
+capitulos = [
+  { id = "mercado",    titulo = "Mercados de Natal da Europa" },
+  { id = "alpes",      titulo = "Vila nos Alpes" },
+  { id = "papai_noel", titulo = "Papai Noel e tradições" },
+  { id = "cidades",    titulo = "Cidades antigas iluminadas" },
+  { id = "noruega",    titulo = "Noruega e aurora boreal" },
+  { id = "holanda",    titulo = "Canais da Holanda" },
+  { id = "nova_york",  titulo = "Natal em Nova York" },
+  { id = "brasil",     titulo = "Natal na Serra (Gramado e Campos do Jordão)" },
+  { id = "natureza",   titulo = "Natureza na neve" },
+  { id = "aconchego",  titulo = "Aconchego de Natal" },
+]
+
+[ia]
+pasta = "clipes_ia"       # onde ficam os clipes gerados (e o manifest.json)
+nitidez = 0.35            # leve nitidez depois do upscale (0 = desliga)
+grao = 4                  # grão de filme (0 = desliga); ajuda a casar com a câmera
+interpolar = true         # interpolação de movimento ao mudar fps/câmera lenta (mais suave, mais lento de renderizar)
+
+[camera]
+pastas = ["footage"]      # pastas com os vídeos da DJI (pode ter subpastas por capítulo)
+lut = ""                  # se gravou em D-Log M, caminho do LUT .cube oficial da DJI (ex.: "luts/DJI_DLogM_to_Rec709.cube")
+trecho_min_s = 7          # menor trecho aproveitado de um vídeo
+trecho_max_s = 16         # maior trecho aproveitado de um vídeo
+max_trechos_por_arquivo = 4
+pular_inicio_s = 1.0      # descarta o começo (mão no botão)
+pular_fim_s = 1.0         # descarta o fim
+grao = 2
+
+[look]                    # "cara" única aplicada em IA e câmera, para tudo parecer do mesmo filme
+saturacao = 1.05
+contraste = 1.03
+brilho = 0.0
+quente = 0.03             # puxa as altas luzes para o dourado (0 = neutro)
+vinheta = false
+
+[audio]
+pasta_musicas = "musicas" # coloque aqui as músicas sem copyright (mp3, wav, m4a, flac)
+crossfade_musica_s = 4
+sinos = true              # sininho suave na virada de cada capítulo
+volume_sinos_db = -16
+lufs = -14                # volume final (padrão do YouTube)
+
+[geracao]                 # usado por scripts/gerar_veo.py
+modelo = "veo-3.1-fast-generate-001"
+resolucao = "1080p"
+duracao_s = 8
+paralelo = 2
+# Preço aproximado por segundo gerado (US$), só para estimar. Confira o valor atual no Google Cloud.
+precos = { "veo-3.1-generate-001" = 0.40, "veo-3.1-fast-generate-001" = 0.12, "veo-3.1-lite-generate-001" = 0.08 }

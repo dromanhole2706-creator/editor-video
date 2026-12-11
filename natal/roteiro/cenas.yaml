@@ -1,0 +1,1506 @@
+# Roteiro de cenas de IA para o vídeo de Natal (ambiente para TV, 16:9).
+#
+# Cada cena vira um clipe de 8 s gerado por IA. Campos:
+#   id      identificador (vira o nome do arquivo: clipes_ia/<id>.mp4)
+#   cap     capítulo (veja a lista em config.toml)
+#   p       prioridade: 1 = piloto, 2 = principal, 3 = extra
+#   vel     velocidade na montagem (0.5 = câmera lenta 2x, 0.75 = um pouco lenta, 1 = normal)
+#   titulo  descrição em português (só para nós)
+#   prompt  descrição para o gerador (em inglês: os modelos respondem melhor)
+#
+# O "estilo_base" é somado ao fim de todo prompt, e o "negativo" diz o que evitar.
+# Regras usadas ao escrever: nada de letreiro/texto legível (a IA deforma letras),
+# nada de marcas, pessoas de longe ou de costas (rostos de perto denunciam IA),
+# movimentos de câmera lentos e suaves, iguais a um gimbal DJI.
+# Gramado e Campos do Jordão ficam SEM neve: no Brasil, dezembro é verão.
+
+estilo_base: >-
+  Realistic live-action footage filmed on location with a gimbal-stabilized 4K
+  camera, wide 20-35mm lens look, like premium travel documentary b-roll.
+  Natural, true-to-life colors, warm golden Christmas lights and rich deep reds,
+  realistic light physics, reflections and depth of field, natural motion of
+  people, steam and snow, subtle film grain. Slow, smooth, steady camera motion.
+  No on-screen text.
+
+negativo: >-
+  text, letters, numbers, words, captions, subtitles, watermark, logo, brand
+  names, readable signs, distorted faces, deformed hands, extra fingers, extra
+  limbs, cartoon, anime, illustration, painting, CGI, 3D render, video game
+  graphics, plastic skin, oversaturated colors, HDR look, fast motion, whip pan,
+  shaky handheld, flicker, warping, morphing, glitches, duplicated people
+
+cenas:
+
+# ---------------------------------------------------------------------------
+# ALPES - vila alpina suíça
+# ---------------------------------------------------------------------------
+- id: alpes_01
+  cap: alpes
+  p: 1
+  vel: 0.75
+  titulo: Vila alpina vista do alto ao anoitecer, neve caindo
+  prompt: >-
+    Slow aerial drone glide over a snowy Swiss alpine village at blue hour.
+    Wooden chalets with thick snow on their roofs and warm yellow lit windows,
+    a small white church with a pointed steeple in the center, smoke curling
+    from chimneys, fir trees heavy with snow, a towering snowy mountain peak
+    behind with a faint pink glow on its summit. Gentle snowfall.
+
+- id: alpes_02
+  cap: alpes
+  p: 2
+  vel: 0.75
+  titulo: Rua estreita de chalés com guirlandas e luzes
+  prompt: >-
+    Ground-level slow push-in along a narrow snowy village street lined with
+    old wooden chalets decorated with fir garlands, red bows and strings of
+    warm white lights. Light snowfall drifts through the glow of black iron
+    street lamps. A couple in winter coats walks slowly away from the camera
+    in the distance.
+
+- id: alpes_03
+  cap: alpes
+  p: 2
+  vel: 1.0
+  titulo: Trem vermelho cruzando viaduto de pedra na neve
+  prompt: >-
+    A red mountain train with warmly lit windows crossing a curved stone
+    viaduct through a snowy alpine valley at dusk, snow-covered pine forest
+    below, jagged white mountains in the background. Wide shot, the camera
+    pans slowly to follow the train.
+
+- id: alpes_04
+  cap: alpes
+  p: 2
+  vel: 0.75
+  titulo: Janela de chalé com vela e neve no parapeito
+  prompt: >-
+    Close-up of a wooden chalet window with frosted corners at night, a small
+    arch of electric Christmas candles glowing warmly inside, fresh snow piled
+    on the windowsill, fir branches with red glass baubles framing the window.
+    Out-of-focus snowflakes fall slowly in the foreground.
+
+- id: alpes_05
+  cap: alpes
+  p: 2
+  vel: 1.0
+  titulo: Trenó puxado a cavalo entre chalés à noite
+  prompt: >-
+    A horse-drawn sleigh with glowing lanterns glides along a snowy lane
+    between wooden chalets at night, two passengers wrapped in wool blankets,
+    the horse's breath steaming, warm light spilling from windows on both
+    sides, gentle snowfall. The camera tracks alongside at a distance.
+
+- id: alpes_06
+  cap: alpes
+  p: 2
+  vel: 0.75
+  titulo: Panorama dos picos com luz rosa do amanhecer
+  prompt: >-
+    Very slow panoramic pan across a majestic snowy alpine landscape at
+    sunrise, pink alpenglow on jagged peaks, a quiet valley below with a few
+    snow-covered chalets and thin smoke rising from their chimneys, crisp
+    clear winter air.
+
+- id: alpes_07
+  cap: alpes
+  p: 3
+  vel: 0.75
+  titulo: Praça da vila com árvore de Natal e fonte nevada
+  prompt: >-
+    A small alpine village square at night with a tall Christmas tree
+    decorated with warm white lights and red ornaments, an old stone fountain
+    capped with snow, wooden chalets around the square, a few people in
+    winter clothes chatting softly. Slow orbit around the tree, light snow.
+
+- id: alpes_08
+  cap: alpes
+  p: 3
+  vel: 1.0
+  titulo: Refúgio de montanha com lanternas e esquis
+  prompt: >-
+    A rustic mountain hut at dusk, its wooden terrace lit by lanterns, snow
+    on the wooden tables and benches, pairs of skis leaning against the log
+    wall, warm light glowing from the small windows, snowy peaks behind.
+    Slow sideways camera slide.
+
+- id: alpes_09
+  cap: alpes
+  p: 2
+  vel: 0.5
+  titulo: Macro de neve caindo num galho com bola vermelha
+  prompt: >-
+    Macro shot of snowflakes landing on a fir branch decorated with a red
+    glass bauble and tiny warm fairy lights, soft golden bokeh of village
+    lights in the background. Very slow, dreamy motion.
+
+- id: alpes_10
+  cap: alpes
+  p: 3
+  vel: 0.75
+  titulo: Lago congelado refletindo a vila iluminada
+  prompt: >-
+    A partly frozen alpine lake at blue hour mirroring a snowy village with
+    lit windows and a church steeple, soft snowfall, the camera gliding
+    slowly and low along the icy shoreline.
+
+- id: alpes_11
+  cap: alpes
+  p: 2
+  vel: 1.0
+  titulo: Teleférico sobre floresta nevada ao entardecer
+  prompt: >-
+    A small cable car cabin glides slowly over a snowy pine forest toward a
+    mountain village lit up at twilight, mountains glowing faintly behind.
+    Wide shot from a fixed point on the slope.
+
+- id: alpes_12
+  cap: alpes
+  p: 3
+  vel: 0.75
+  titulo: Varanda de chalé decorada com vista para o vale
+  prompt: >-
+    A carved wooden chalet balcony decorated with fir garlands, red ribbons
+    and lanterns, snow on the railing, overlooking a snowy valley with
+    village lights at dusk. Slow push toward the view.
+
+- id: alpes_13
+  cap: alpes
+  p: 3
+  vel: 0.75
+  titulo: Rua vazia à noite com neve fresca e postes
+  prompt: >-
+    A quiet empty street in an alpine town late at night, old street lamps
+    casting warm pools of light on fresh untouched snow, heavy calm snowfall,
+    chalets with a few lit windows. Locked-off camera, only the snow moves.
+
+- id: alpes_14
+  cap: alpes
+  p: 2
+  vel: 1.0
+  titulo: Esquiadores voltando pela rua da vila
+  prompt: >-
+    Skiers in colorful jackets carry their skis on their shoulders and walk
+    down a snowy village street at dusk, chalets decorated with Christmas
+    lights on both sides, seen from behind. Slow following shot.
+
+# ---------------------------------------------------------------------------
+# MERCADO - mercados de Natal da Europa
+# ---------------------------------------------------------------------------
+- id: mercado_01
+  cap: mercado
+  p: 1
+  vel: 1.0
+  titulo: Caminhada pelo mercado de Natal à noite
+  prompt: >-
+    Slow gimbal walk through a bustling European Christmas market at night.
+    Wooden chalet-style stalls with fir garlands, red bows and warm yellow
+    string lights, a lit Gothic cathedral facade in the background, people
+    in winter coats browsing and chatting, steam rising from mugs of mulled
+    wine, gentle snowfall.
+
+- id: mercado_02
+  cap: mercado
+  p: 2
+  vel: 0.75
+  titulo: Barraca de bolas de vidro girando
+  prompt: >-
+    Close-up of a market stall selling handmade glass Christmas ornaments,
+    red, gold and silver baubles hanging on strings and slowly turning,
+    reflecting warm lights, shallow depth of field, shoppers passing as soft
+    blurs in the background.
+
+- id: mercado_03
+  cap: mercado
+  p: 2
+  vel: 1.0
+  titulo: Vinho quente servido com concha de cobre
+  prompt: >-
+    Steaming mulled wine poured from a large copper ladle into red ceramic
+    mugs at a wooden market stall at night, orange slices and cinnamon sticks
+    floating in the pot, steam swirling in the cold air, warm light.
+
+- id: mercado_04
+  cap: mercado
+  p: 2
+  vel: 1.0
+  titulo: Castanhas assando na brasa
+  prompt: >-
+    Roasted chestnuts being stirred in a large black iron pan over glowing
+    charcoal at a Christmas market stall at night, small sparks and smoke
+    rising, warm orange light on the vendor's gloved hands.
+
+- id: mercado_05
+  cap: mercado
+  p: 2
+  vel: 0.75
+  titulo: Carrossel antigo girando na praça nevada
+  prompt: >-
+    A vintage carousel with hundreds of warm golden bulbs turns slowly in a
+    snowy Christmas market square at night, ornate painted horses rising and
+    falling, people watching nearby, snow falling. Static camera at a
+    distance.
+
+- id: mercado_06
+  cap: mercado
+  p: 1
+  vel: 0.75
+  titulo: Vista do alto da praça com o mercado e a árvore
+  prompt: >-
+    High-angle wide view over a town square Christmas market at blue hour,
+    rows of illuminated wooden stalls with snowy roofs, a giant decorated
+    Christmas tree in the center, half-timbered houses around the square lit
+    with garlands, crowds strolling, light snowfall. Very slow drift forward.
+
+- id: mercado_07
+  cap: mercado
+  p: 2
+  vel: 0.75
+  titulo: Corações de gengibre balançando na barraca
+  prompt: >-
+    Gingerbread hearts decorated with white and pink icing swirls and sugar
+    flowers, with no writing, hang on red ribbons at a market stall and sway
+    gently, warm lights, close-up with shallow depth of field.
+
+- id: mercado_08
+  cap: mercado
+  p: 2
+  vel: 1.0
+  titulo: Casal brindando com canecas na mesa alta
+  prompt: >-
+    A couple in winter coats and knitted scarves hold steaming mugs and laugh
+    softly at a wooden standing table at a Christmas market, strings of warm
+    lights overhead, golden bokeh. Medium shot from a slight side angle.
+
+- id: mercado_09
+  cap: mercado
+  p: 2
+  vel: 1.0
+  titulo: Corredor de barracas com galhos de pinheiro
+  prompt: >-
+    Slow walk down a narrow lane of market stalls whose roofs are covered
+    with fir branches, red bows and hanging lanterns, wooden toys, candles
+    and ornaments on display, people browsing on both sides, cozy
+    atmosphere, light snow.
+
+- id: mercado_10
+  cap: mercado
+  p: 3
+  vel: 0.75
+  titulo: Presépio de madeira entalhada iluminado
+  prompt: >-
+    Close-up of hand-carved wooden nativity figures arranged on a market
+    stall shelf among fir twigs and candles, warm flickering light, slow
+    sideways slide, shoppers blurred behind.
+
+- id: mercado_11
+  cap: mercado
+  p: 2
+  vel: 0.75
+  titulo: Pirâmide de Natal girando com velas
+  prompt: >-
+    A traditional wooden Christmas pyramid with lit candles slowly rotating
+    from the candle heat, carved angels and shepherds on its tiers, warm
+    candlelight, dark background with Christmas market bokeh.
+
+- id: mercado_12
+  cap: mercado
+  p: 3
+  vel: 1.0
+  titulo: Linguiças na grelha suspensa sobre o fogo
+  prompt: >-
+    Sausages sizzling on a large round swinging grill hung over an open wood
+    fire at a Christmas market, smoke rising into the night air lit by warm
+    string lights.
+
+- id: mercado_13
+  cap: mercado
+  p: 2
+  vel: 0.75
+  titulo: Multidão entre as barracas vista de uma sacada
+  prompt: >-
+    View from a balcony above a crowded Christmas market lane at night, snow
+    on the stall roofs, thousands of warm lights, people strolling with
+    mugs, very slow pan across the scene.
+
+- id: mercado_14
+  cap: mercado
+  p: 3
+  vel: 0.75
+  titulo: Banda de metais tocando no palco decorado
+  prompt: >-
+    A small brass band of musicians in dark winter coats plays on a wooden
+    stage decorated with fir garlands and lanterns at a Christmas market,
+    people listening, seen from a distance in the warm light.
+
+- id: mercado_15
+  cap: mercado
+  p: 2
+  vel: 0.5
+  titulo: Neve caindo sobre fileiras de bolas vermelhas
+  prompt: >-
+    Snowflakes falling gently on rows of red and gold glass ornaments on a
+    stall table, close detail, very slow push-in, warm bokeh behind.
+
+- id: mercado_16
+  cap: mercado
+  p: 3
+  vel: 0.75
+  titulo: Barraca de velas e lanternas acesas
+  prompt: >-
+    A market stall filled with handmade beeswax candles and small metal
+    lanterns glowing with flickering warm light, fir garland on the front,
+    shoppers' silhouettes passing.
+
+- id: mercado_17
+  cap: mercado
+  p: 2
+  vel: 0.75
+  titulo: Mercado aos pés de um castelo iluminado
+  prompt: >-
+    A snowy Christmas market at the foot of an illuminated medieval castle on
+    a hill, glowing stalls and a decorated tree in the foreground, people
+    walking, night. Wide shot, slow push-in.
+
+- id: mercado_18
+  cap: mercado
+  p: 3
+  vel: 1.0
+  titulo: Pista de patinação dentro do mercado
+  prompt: >-
+    A small outdoor ice rink inside a Christmas market, people skating
+    slowly under strings of warm lights, a tall decorated Christmas tree
+    beside the rink, wooden stalls behind, night.
+
+- id: mercado_19
+  cap: mercado
+  p: 2
+  vel: 1.0
+  titulo: Mãos com cone de amêndoas carameladas
+  prompt: >-
+    Gloved hands holding a paper cone of warm sugared roasted almonds, a
+    little steam rising, Christmas market lights as golden bokeh behind.
+    Close-up.
+
+- id: mercado_20
+  cap: mercado
+  p: 3
+  vel: 1.0
+  titulo: Barraca de gorros e luvas com padrões nórdicos
+  prompt: >-
+    A market stall of knitted wool hats, scarves and mittens in red and white
+    Nordic patterns swaying slightly in a light breeze, warm light, snow on
+    the stall roof.
+
+- id: mercado_21
+  cap: mercado
+  p: 2
+  vel: 0.75
+  titulo: Casas enxaimel com estrelas gigantes iluminadas
+  prompt: >-
+    Old half-timbered houses around a market square decorated with large
+    illuminated stars and fir garlands, snow falling, slow upward tilt from
+    the glowing stalls to the snowy rooftops.
+
+- id: mercado_22
+  cap: mercado
+  p: 2
+  vel: 0.75
+  titulo: Mercado à beira do rio com luzes na água
+  prompt: >-
+    A Christmas market along a river bank at night, its lights reflected in
+    the dark water, an old stone bridge with lanterns, snowy stall roofs,
+    people strolling along the promenade.
+
+- id: mercado_23
+  cap: mercado
+  p: 3
+  vel: 0.75
+  titulo: Rua de paralelepípedo com estrela suspensa
+  prompt: >-
+    A large illuminated star hangs above a narrow cobblestone street lined
+    with market stalls, snow falling, slow walk forward under the star.
+
+- id: mercado_24
+  cap: mercado
+  p: 2
+  vel: 1.0
+  titulo: Mulher de casaco vermelho olhando enfeites
+  prompt: >-
+    A woman in a red wool coat browses Christmas ornaments at a market stall,
+    seen from behind and slightly to the side, warm light on the glass
+    baubles, gentle snow.
+
+# ---------------------------------------------------------------------------
+# PAPAI NOEL e tradições
+# ---------------------------------------------------------------------------
+- id: noel_01
+  cap: papai_noel
+  p: 1
+  vel: 1.0
+  titulo: Papai Noel caminhando pelo mercado acenando
+  prompt: >-
+    A man with a natural long white beard dressed as Santa Claus in a red
+    velvet suit with white fur trim walks slowly through a snowy Christmas
+    market at night, waving gently to passers-by, warm lights all around,
+    gentle snowfall. Medium-wide tracking shot.
+
+- id: noel_02
+  cap: papai_noel
+  p: 2
+  vel: 1.0
+  titulo: Papai Noel no trenó com renas na floresta
+  prompt: >-
+    Santa Claus rides a wooden sleigh pulled by two real reindeer along a
+    snowy forest road at dusk, lanterns glowing on the sleigh, snow falling.
+    Wide shot from the roadside.
+
+- id: noel_03
+  cap: papai_noel
+  p: 2
+  vel: 0.75
+  titulo: Papai Noel lendo livro grande perto da lareira
+  prompt: >-
+    Santa Claus sits in a large carved wooden armchair in a cozy log cabin
+    decorated for Christmas, slowly turning the pages of a big leather-bound
+    book by a crackling fireplace, warm firelight on his beard.
+
+- id: noel_04
+  cap: papai_noel
+  p: 2
+  vel: 0.75
+  titulo: Cabana do Papai Noel na floresta com renas
+  prompt: >-
+    A log cabin deep in a snowy forest at night, glowing windows, smoke from
+    the chimney, a few reindeer resting in a fenced area beside it, snow
+    falling. Slow push-in.
+
+- id: noel_05
+  cap: papai_noel
+  p: 3
+  vel: 0.75
+  titulo: Papai Noel conferindo a lista à luz de velas
+  prompt: >-
+    Close-up of Santa Claus with round spectacles reading a long parchment
+    list by candlelight, the handwriting soft and unreadable, his white
+    beard and red suit lit warmly.
+
+- id: noel_06
+  cap: papai_noel
+  p: 2
+  vel: 0.75
+  titulo: Manada de renas caminhando na neve
+  prompt: >-
+    A herd of reindeer walks through deep snow in a Lapland forest at blue
+    hour, their breath steaming, snow falling softly. Telephoto shot.
+
+- id: noel_07
+  cap: papai_noel
+  p: 3
+  vel: 1.0
+  titulo: Papai Noel colocando presentes no trenó
+  prompt: >-
+    Santa Claus loads presents wrapped in red and gold paper with satin bows
+    into a wooden sleigh outside a log cabin at night, lanterns glowing, snow
+    falling.
+
+- id: noel_08
+  cap: papai_noel
+  p: 2
+  vel: 0.75
+  titulo: Presentes embrulhados sob a árvore
+  prompt: >-
+    Close-up of wrapped Christmas presents in red, green and gold paper with
+    satin bows under a decorated tree, fairy lights twinkling softly, slow
+    dolly along the gifts.
+
+- id: noel_09
+  cap: papai_noel
+  p: 3
+  vel: 1.0
+  titulo: Coral com velas cantando na rua nevada
+  prompt: >-
+    A small group of carolers in long winter coats and scarves holding
+    candles sings in a snowy old street at night, seen from a distance,
+    warm light on their faces, snow falling.
+
+- id: noel_10
+  cap: papai_noel
+  p: 2
+  vel: 1.0
+  titulo: Papai Noel com saco de presentes na rua da vila
+  prompt: >-
+    Santa Claus walks down a snowy village street at night carrying a big
+    red sack over his shoulder, warm lit windows on both sides, seen from
+    behind and slightly to the side.
+
+- id: noel_11
+  cap: papai_noel
+  p: 3
+  vel: 0.75
+  titulo: Mão de luva branca tocando sininho dourado
+  prompt: >-
+    Close-up of Santa's white-gloved hand ringing a small golden hand bell,
+    red velvet sleeve with white fur cuff, warm golden bokeh behind.
+
+# ---------------------------------------------------------------------------
+# NORUEGA e Lapônia
+# ---------------------------------------------------------------------------
+- id: noruega_01
+  cap: noruega
+  p: 1
+  vel: 0.5
+  titulo: Aurora boreal sobre fiorde com cabanas vermelhas
+  prompt: >-
+    Northern lights dancing in green and violet ribbons over a snowy
+    Norwegian fjord at night, red wooden fishing cabins on stilts along the
+    shore with warm lit windows, snow-covered mountains reflected in the calm
+    dark water. Static wide shot, natural slow aurora movement.
+
+- id: noruega_02
+  cap: noruega
+  p: 2
+  vel: 0.75
+  titulo: Drone sobre vila de pescadores no fiorde
+  prompt: >-
+    Aerial drone shot slowly flying over a snowy fishing village of red
+    cabins on a fjord at blue hour, Christmas lights on the cabins, a small
+    wooden church, steep white mountains all around.
+
+- id: noruega_03
+  cap: noruega
+  p: 2
+  vel: 0.75
+  titulo: Igrejinha de madeira com velas nas janelas
+  prompt: >-
+    A small white wooden church covered in snow with candles glowing in its
+    windows on Christmas evening, snowy hills behind, soft snowfall. Slow
+    push-in.
+
+- id: noruega_04
+  cap: noruega
+  p: 2
+  vel: 0.75
+  titulo: Iglu de vidro na floresta sob a aurora
+  prompt: >-
+    A glass igloo cabin in a snowy forest under the northern lights, warm
+    light inside, snow-laden pine trees around it, wide shot, slow drift.
+
+- id: noruega_05
+  cap: noruega
+  p: 2
+  vel: 1.0
+  titulo: Trenó de huskies correndo na trilha
+  prompt: >-
+    A team of huskies pulls a dog sled along a snowy trail through a frosty
+    birch forest in pale pink winter light, snow spraying from the runners.
+    Tracking shot from the side.
+
+- id: noruega_06
+  cap: noruega
+  p: 3
+  vel: 0.75
+  titulo: Casas coloridas de madeira no porto à noite
+  prompt: >-
+    A row of old colorful wooden harbor warehouses with pointed gables at
+    night, Christmas lights reflected in the harbor water, light snow
+    falling, slow sideways slide.
+
+- id: noruega_07
+  cap: noruega
+  p: 2
+  vel: 0.5
+  titulo: Floresta congelada no crepúsculo polar
+  prompt: >-
+    A frost-covered pine forest in polar twilight, everything glowing pink
+    and blue, ice crystals sparkling on the branches, very slow camera
+    slide.
+
+- id: noruega_08
+  cap: noruega
+  p: 3
+  vel: 0.75
+  titulo: Navio iluminado navegando no fiorde
+  prompt: >-
+    A coastal passenger ship with its lights on sails slowly through a snowy
+    fjord at dusk, dark mountains with snow on both sides, calm water. Wide
+    shot.
+
+- id: noruega_09
+  cap: noruega
+  p: 2
+  vel: 0.75
+  titulo: Cabana escandinava com aurora na janela
+  prompt: >-
+    A cozy Scandinavian cabin interior at night, a large window showing the
+    northern lights over snowy trees, candles, sheepskin throws and a glowing
+    wood stove. Slow push toward the window.
+
+- id: noruega_10
+  cap: noruega
+  p: 3
+  vel: 0.5
+  titulo: Cachoeira congelada com gelo azul
+  prompt: >-
+    A frozen waterfall of blue ice in a snowy canyon, a thin stream of water
+    still trickling, soft winter light, slow upward tilt.
+
+- id: noruega_11
+  cap: noruega
+  p: 2
+  vel: 0.75
+  titulo: Casa vermelha isolada com estrela na janela
+  prompt: >-
+    A lone red wooden house on a small snowy island with an illuminated
+    Christmas star in the window, faint northern lights above, snow falling.
+    Static wide shot.
+
+- id: noruega_12
+  cap: noruega
+  p: 3
+  vel: 0.5
+  titulo: Montanhas refletidas no fiorde parado
+  prompt: >-
+    Snowy mountains reflected in a perfectly still fjord at blue hour, a few
+    lights from distant houses on the shore, very slow pan.
+
+- id: noruega_13
+  cap: noruega
+  p: 2
+  vel: 1.0
+  titulo: Rua de casas brancas de madeira decorada
+  prompt: >-
+    A street of white wooden houses in a small Norwegian town decorated with
+    wreaths and warm lights, snowbanks along the sidewalks, evening, a person
+    walking a dog in the distance.
+
+- id: noruega_14
+  cap: noruega
+  p: 3
+  vel: 0.5
+  titulo: Cristais de gelo na vidraça com vela atrás
+  prompt: >-
+    Extreme macro of frost crystals on a window pane, warm candle light
+    glowing softly behind the glass, very slow focus shift.
+
+# ---------------------------------------------------------------------------
+# HOLANDA - canais iluminados
+# ---------------------------------------------------------------------------
+- id: holanda_01
+  cap: holanda
+  p: 1
+  vel: 0.75
+  titulo: Canal holandês com pontes iluminadas e neve
+  prompt: >-
+    Evening canal in an old Dutch city at Christmas, narrow gabled canal
+    houses with warm lit windows, strings of lights on arched bridges
+    reflected in the dark water, bicycles with snow on their seats along the
+    railing, light snowfall. Slow glide along the canal at water level.
+
+- id: holanda_02
+  cap: holanda
+  p: 2
+  vel: 1.0
+  titulo: Barco iluminado passando sob a ponte
+  prompt: >-
+    A small open boat with warm lights glides slowly along a festive canal
+    and under an illuminated brick bridge at night, reflections rippling.
+
+- id: holanda_03
+  cap: holanda
+  p: 2
+  vel: 0.75
+  titulo: Moinho de vento na paisagem nevada
+  prompt: >-
+    A traditional windmill in a snowy Dutch polder landscape at sunset,
+    frozen ditches, bare trees, pink and orange sky. Slow pan.
+
+- id: holanda_04
+  cap: holanda
+  p: 2
+  vel: 1.0
+  titulo: Patinação no canal congelado no campo
+  prompt: >-
+    People ice skating on a frozen canal in the Dutch countryside, a
+    windmill in the background, low winter afternoon sun. Wide shot from
+    the bank.
+
+- id: holanda_05
+  cap: holanda
+  p: 3
+  vel: 0.75
+  titulo: Bicicletas na ponte com guirlandas
+  prompt: >-
+    Bicycles parked on a snowy canal bridge decorated with wreaths and warm
+    lights, tall canal houses behind, night, snow falling.
+
+- id: holanda_06
+  cap: holanda
+  p: 2
+  vel: 0.75
+  titulo: Janela de casa do canal com árvore de Natal
+  prompt: >-
+    The tall window of an old canal house at night with a decorated
+    Christmas tree and warm lights inside, seen from the street as snow
+    falls. Slow push-in.
+
+- id: holanda_07
+  cap: holanda
+  p: 3
+  vel: 1.0
+  titulo: Ciclistas na rua nevada do canal
+  prompt: >-
+    Cyclists ride slowly along a snowy canal street at dusk, string lights
+    and lit windows along the houses, seen from behind.
+
+- id: holanda_08
+  cap: holanda
+  p: 2
+  vel: 1.0
+  titulo: Rua de tijolos com luzes atravessadas
+  prompt: >-
+    A cozy Dutch street of brick houses with Christmas lights strung across
+    from facade to facade, light snow on the cobblestones, a few people
+    walking, evening.
+
+- id: holanda_09
+  cap: holanda
+  p: 3
+  vel: 0.75
+  titulo: Lago congelado com igreja e pessoas no gelo
+  prompt: >-
+    A frozen lake beside a small Dutch village with a church tower, winter
+    sunset, people walking and skating on the ice in the distance.
+
+- id: holanda_10
+  cap: holanda
+  p: 3
+  vel: 0.75
+  titulo: Casa-barco decorada no canal
+  prompt: >-
+    A houseboat on a canal decorated with Christmas lights and a small
+    lit tree on its deck, snow on the roof, night, slow slide past.
+
+- id: holanda_11
+  cap: holanda
+  p: 2
+  vel: 0.5
+  titulo: Reflexos das luzes na água com neve caindo
+  prompt: >-
+    Close-up of warm Christmas light reflections rippling on dark canal
+    water, snowflakes falling and disappearing into the water.
+
+- id: holanda_12
+  cap: holanda
+  p: 3
+  vel: 0.75
+  titulo: Praça antiga com árvore e barracas
+  prompt: >-
+    An old Dutch market square at night with a tall Christmas tree and a few
+    wooden stalls in front of a historic town hall with stepped gables,
+    light snow.
+
+# ---------------------------------------------------------------------------
+# CIDADES - cidades antigas da Europa (estilo Viena, Praga, Estrasburgo)
+# ---------------------------------------------------------------------------
+- id: cidades_01
+  cap: cidades
+  p: 1
+  vel: 0.75
+  titulo: Catedral gótica iluminada atrás da praça nevada
+  prompt: >-
+    A grand Gothic cathedral with tall spires illuminated at night behind a
+    snowy old town square with a huge Christmas tree, people strolling,
+    warm lights, gentle snowfall. Slow push-in.
+
+- id: cidades_02
+  cap: cidades
+  p: 2
+  vel: 1.0
+  titulo: Bonde vermelho antigo passando na rua decorada
+  prompt: >-
+    A vintage red tram passes slowly through a snowy old European street at
+    dusk, Christmas lights strung across the street, warm shop windows,
+    pedestrians with umbrellas.
+
+- id: cidades_03
+  cap: cidades
+  p: 2
+  vel: 0.75
+  titulo: Pátio de palácio barroco com mercado elegante
+  prompt: >-
+    The courtyard of a baroque palace with an elegant Christmas market,
+    chandeliers of lights hanging over red-roofed stalls, snow, night. Wide
+    shot.
+
+- id: cidades_04
+  cap: cidades
+  p: 2
+  vel: 0.75
+  titulo: Ponte medieval de pedra com estátuas na neve
+  prompt: >-
+    A medieval stone bridge lined with snow-covered statues at dawn, misty
+    river below, old town towers in the background, a few people walking.
+    Slow forward glide.
+
+- id: cidades_05
+  cap: cidades
+  p: 2
+  vel: 0.75
+  titulo: Rua elegante com lustres de luz gigantes
+  prompt: >-
+    An elegant shopping street in an old European capital with huge
+    chandelier-like Christmas light installations hanging above, people
+    walking below, evening.
+
+- id: cidades_06
+  cap: cidades
+  p: 3
+  vel: 1.0
+  titulo: Carruagem passando em frente a prédio barroco
+  prompt: >-
+    A horse-drawn carriage passes in front of a grand baroque building lit
+    at night, light snow, cobblestones glistening.
+
+- id: cidades_07
+  cap: cidades
+  p: 2
+  vel: 0.75
+  titulo: Casas enxaimel à beira do canal, superdecoradas
+  prompt: >-
+    Colorful half-timbered houses along a small canal in an Alsatian-style
+    town, lavishly decorated for Christmas with garlands, giant baubles and
+    warm lights on every facade, night, reflections in the water.
+
+- id: cidades_08
+  cap: cidades
+  p: 3
+  vel: 0.75
+  titulo: Telhados nevados da cidade antiga ao amanhecer
+  prompt: >-
+    Snow-covered rooftops of an old town with church towers seen from above
+    at dawn, thin smoke from chimneys, soft pink light. Slow pan.
+
+- id: cidades_09
+  cap: cidades
+  p: 2
+  vel: 1.0
+  titulo: Viela de pedra com arcos e lanternas
+  prompt: >-
+    A narrow cobblestone lane with stone arches decorated with lights and
+    lanterns, snow on the ground, a couple walking away arm in arm, night.
+
+- id: cidades_10
+  cap: cidades
+  p: 3
+  vel: 0.75
+  titulo: Vitrine com trenzinho e globos de neve
+  prompt: >-
+    A shop window display with a toy train circling a miniature snowy town
+    and snow globes, warm light, seen from outside through glass with soft
+    reflections of the street.
+
+- id: cidades_11
+  cap: cidades
+  p: 2
+  vel: 0.75
+  titulo: Teatro histórico iluminado com árvore em frente
+  prompt: >-
+    A grand historic opera house illuminated at night with a tall Christmas
+    tree in front, snowy square, people crossing. Wide shot.
+
+- id: cidades_12
+  cap: cidades
+  p: 3
+  vel: 1.0
+  titulo: Rua de compras movimentada começando a nevar
+  prompt: >-
+    A busy pedestrian shopping street at night, shoppers carrying bags,
+    garlands of lights overhead, snow just beginning to fall.
+
+- id: cidades_13
+  cap: cidades
+  p: 2
+  vel: 0.5
+  titulo: Neve em volta de poste antigo com guirlanda
+  prompt: >-
+    Snow falling around an ornate old street lamp decorated with a wreath
+    and red bow at night, medium close shot, very calm.
+
+- id: cidades_14
+  cap: cidades
+  p: 3
+  vel: 0.75
+  titulo: Barco de passeio sob ponte antiga à noite
+  prompt: >-
+    A river cruise boat with lit windows passes under an old stone bridge
+    at night in a historic city, Christmas lights along the river banks.
+
+# ---------------------------------------------------------------------------
+# NOVA YORK no Natal
+# ---------------------------------------------------------------------------
+- id: ny_01
+  cap: nova_york
+  p: 1
+  vel: 0.75
+  titulo: Árvore gigante na praça com pista de gelo
+  prompt: >-
+    A giant Christmas tree covered in multicolored lights stands in a plaza
+    surrounded by Art Deco skyscrapers in Manhattan at night, an ice rink
+    below with skaters gliding, crowds watching from the railings, light
+    snowfall. Slow crane down from the tree to the rink.
+
+- id: ny_02
+  cap: nova_york
+  p: 2
+  vel: 1.0
+  titulo: Táxis amarelos na avenida nevada à noite
+  prompt: >-
+    Yellow taxis drive slowly down a snowy Manhattan avenue at night,
+    Christmas decorations and lights on the buildings, wet reflective
+    street, snowflakes glowing in the headlights.
+
+- id: ny_03
+  cap: nova_york
+  p: 2
+  vel: 0.75
+  titulo: Casas brownstone com guirlandas e neve
+  prompt: >-
+    Brownstone townhouses on a quiet New York street at night, stoops
+    covered in snow, wreaths on the doors, warm windows, string lights on
+    the iron railings, snow falling. Slow walk along the sidewalk.
+
+- id: ny_04
+  cap: nova_york
+  p: 2
+  vel: 0.75
+  titulo: Parque nevado com postes e prédios ao fundo
+  prompt: >-
+    A snowy park in Manhattan at dusk, old lamp posts glowing along a path,
+    people walking, skyline towers rising behind the bare trees, snow
+    falling.
+
+- id: ny_05
+  cap: nova_york
+  p: 2
+  vel: 1.0
+  titulo: Vitrines de loja de departamento com cenas animadas
+  prompt: >-
+    Holiday window displays of a classic department store with animated toy
+    scenes, people looking at the windows, night, reflections on the glass,
+    no readable text.
+
+- id: ny_06
+  cap: nova_york
+  p: 3
+  vel: 1.0
+  titulo: Charrete no parque nevado à noite
+  prompt: >-
+    A horse-drawn carriage moves through a snowy park in New York at night,
+    warm lamp posts along the road, skyline lights behind the trees.
+
+- id: ny_07
+  cap: nova_york
+  p: 2
+  vel: 0.5
+  titulo: Skyline de Manhattan no inverno, hora azul
+  prompt: >-
+    The Manhattan skyline at blue hour in winter seen across the river,
+    thousands of lit windows, floating ice in the water, light snowfall.
+    Locked-off wide shot.
+
+- id: ny_08
+  cap: nova_york
+  p: 3
+  vel: 0.75
+  titulo: Feirinha de quiosques de vidro entre arranha-céus
+  prompt: >-
+    A holiday market of glass-walled kiosks in a park between skyscrapers at
+    night, warm lights, people browsing, a skating rink in the middle.
+
+- id: ny_09
+  cap: nova_york
+  p: 2
+  vel: 1.0
+  titulo: Calçada cheia com sacolas e flocos de luz gigantes
+  prompt: >-
+    People with shopping bags walk along a crowded festive Manhattan
+    sidewalk at night under giant snowflake light decorations, seen from
+    behind at shoulder height.
+
+- id: ny_10
+  cap: nova_york
+  p: 3
+  vel: 0.75
+  titulo: Saguão de estação com guirlanda gigante
+  prompt: >-
+    The grand main concourse of a historic train terminal with a huge
+    Christmas wreath and a painted star ceiling, people crossing, slow pan.
+
+- id: ny_11
+  cap: nova_york
+  p: 2
+  vel: 0.75
+  titulo: Escada de incêndio com luzinhas e neve
+  prompt: >-
+    A brick apartment building fire escape decorated with Christmas lights
+    and a small tree, snow falling, night, looking up from the street.
+
+- id: ny_12
+  cap: nova_york
+  p: 3
+  vel: 1.0
+  titulo: Patinadores no rinque do parque com prédios atrás
+  prompt: >-
+    Ice skaters circle a park rink with the city skyline behind, late
+    afternoon winter light, wide shot from the edge of the rink.
+
+- id: ny_13
+  cap: nova_york
+  p: 2
+  vel: 0.75
+  titulo: Ponte de cabos nevada ao amanhecer
+  prompt: >-
+    A historic suspension bridge covered in snow at dawn in winter, light
+    mist over the river, the Manhattan skyline behind. Slow drift.
+
+- id: ny_14
+  cap: nova_york
+  p: 3
+  vel: 0.75
+  titulo: Janela de apartamento com árvore e rua nevada
+  prompt: >-
+    A New York apartment window at night with a decorated Christmas tree
+    beside it, the snowy street and lit windows across seen through the
+    glass.
+
+# ---------------------------------------------------------------------------
+# BRASIL - Natal na serra (estilo Gramado e Campos do Jordão), SEM neve
+# ---------------------------------------------------------------------------
+- id: brasil_01
+  cap: brasil
+  p: 1
+  vel: 1.0
+  titulo: Avenida de cidade serrana com luzes de Natal (verão)
+  prompt: >-
+    Warm summer evening in a charming Brazilian mountain town with
+    Bavarian-style half-timbered buildings, the main avenue decorated with
+    thousands of warm white Christmas lights, giant illuminated ornaments
+    and garlands, araucaria pine trees, people strolling in light summer
+    clothes. No snow. Slow gimbal walk forward.
+
+- id: brasil_02
+  cap: brasil
+  p: 2
+  vel: 0.75
+  titulo: Hortênsias azuis com luzes de Natal ao fundo
+  prompt: >-
+    Blue and lilac hydrangea flowers in full bloom along a stone sidewalk,
+    blurred Christmas lights and European-style buildings in the background
+    at dusk, summer, no snow. Slow slide.
+
+- id: brasil_03
+  cap: brasil
+  p: 2
+  vel: 0.75
+  titulo: Lago com árvore de Natal flutuante e araucárias
+  prompt: >-
+    A lake surrounded by araucaria trees and lights at night with a large
+    illuminated Christmas tree floating on the water, reflections on the
+    calm surface, warm summer night, no snow. Wide shot.
+
+- id: brasil_04
+  cap: brasil
+  p: 2
+  vel: 0.75
+  titulo: Vitrine de chocolate artesanal decorada
+  prompt: >-
+    A cozy chocolate shop window with handmade chocolates, chocolate
+    Christmas figures and fir decorations, warm light, in a Bavarian-style
+    mountain town, evening, no readable text.
+
+- id: brasil_05
+  cap: brasil
+  p: 2
+  vel: 0.75
+  titulo: Igreja de pedra iluminada com árvore em frente
+  prompt: >-
+    A stone church with a tall square bell tower illuminated with warm light
+    at night, a big decorated Christmas tree in front, people taking photos,
+    warm summer night, no snow. Slow push-in.
+
+- id: brasil_06
+  cap: brasil
+  p: 3
+  vel: 1.0
+  titulo: Chalés estilo suíço com luzes em noite de neblina
+  prompt: >-
+    Swiss chalet-style shops and restaurants with Christmas lights in a
+    Brazilian mountain resort town on a misty evening, araucaria forest on
+    the hills behind, people in light jackets, no snow.
+
+- id: brasil_07
+  cap: brasil
+  p: 2
+  vel: 0.5
+  titulo: Floresta de araucárias com névoa ao amanhecer
+  prompt: >-
+    A misty araucaria pine forest in the Brazilian highlands at dawn, cool
+    blue light, soft fog drifting between the tall umbrella-shaped trees,
+    no snow. Slow forward glide.
+
+- id: brasil_08
+  cap: brasil
+  p: 3
+  vel: 1.0
+  titulo: Desfile de Natal com carros alegóricos iluminados
+  prompt: >-
+    A Christmas parade with illuminated floats and performers in costumes on
+    a decorated avenue at night, crowds watching from both sides, festive
+    summer night, no snow. Wide shot.
+
+- id: brasil_09
+  cap: brasil
+  p: 2
+  vel: 0.75
+  titulo: Terraço de restaurante com velas e fondue
+  prompt: >-
+    An outdoor restaurant terrace in a mountain town with candles, wooden
+    tables and fondue pots, Christmas lights strung above, summer evening,
+    hydrangeas in planters, no snow.
+
+- id: brasil_10
+  cap: brasil
+  p: 3
+  vel: 0.75
+  titulo: Túnel de luzes sobre rua de paralelepípedo
+  prompt: >-
+    A tunnel of warm Christmas lights over a cobblestone street in a
+    European-style Brazilian town, summer night, people walking through,
+    no snow.
+
+- id: brasil_11
+  cap: brasil
+  p: 2
+  vel: 0.75
+  titulo: Teleférico sobre morros verdes ao pôr do sol
+  prompt: >-
+    A chairlift glides over green hills with araucaria trees at sunset in a
+    Brazilian mountain resort town, the town's Christmas lights starting to
+    glow below, no snow.
+
+- id: brasil_12
+  cap: brasil
+  p: 3
+  vel: 0.75
+  titulo: Estrada com hortênsias e araucárias à tarde
+  prompt: >-
+    A winding road lined with blue hydrangeas through an araucaria forest in
+    summer, soft late-afternoon light. Slow drive forward.
+
+- id: brasil_13
+  cap: brasil
+  p: 2
+  vel: 0.75
+  titulo: Fogos sobre o lago com a árvore flutuante
+  prompt: >-
+    Fireworks bursting over a lake with a floating illuminated Christmas
+    tree in a mountain town, reflections in the water, summer night, no
+    snow. Wide static shot.
+
+- id: brasil_14
+  cap: brasil
+  p: 3
+  vel: 1.0
+  titulo: Fachada de restaurante bávaro com guirlandas
+  prompt: >-
+    A Bavarian-style restaurant facade with Christmas wreaths, garlands and
+    warm lights, people entering, summer evening, no snow.
+
+# ---------------------------------------------------------------------------
+# ACONCHEGO - lareira, janela, chocolate quente
+# ---------------------------------------------------------------------------
+- id: aconchego_01
+  cap: aconchego
+  p: 1
+  vel: 0.75
+  titulo: Sala com lareira, árvore e neve na janela
+  prompt: >-
+    A cozy living room on Christmas Eve, a crackling fireplace with red
+    stockings hanging from the mantel, a tall Christmas tree with warm white
+    lights and red ornaments, wrapped presents underneath, a large window
+    showing heavy snowfall outside at night. Very slow dolly in.
+
+- id: aconchego_02
+  cap: aconchego
+  p: 2
+  vel: 0.5
+  titulo: Fogo da lareira crepitando de perto
+  prompt: >-
+    Close-up of a fireplace fire, logs glowing, flames dancing and sparks
+    rising, warm orange light. Locked-off camera.
+
+- id: aconchego_03
+  cap: aconchego
+  p: 2
+  vel: 0.75
+  titulo: Chocolate quente na janela com floresta nevada
+  prompt: >-
+    Hot chocolate with whipped cream and cinnamon in a red mug on a wooden
+    windowsill, steam rising, a snowy forest visible outside the window,
+    soft daylight. Slow push-in.
+
+- id: aconchego_04
+  cap: aconchego
+  p: 2
+  vel: 0.75
+  titulo: Janela da cabana com neve caindo na floresta
+  prompt: >-
+    View from inside a warm log cabin through a window decorated with fairy
+    lights and a fir garland: heavy snow falling on a snowy pine forest at
+    night, a candle burning on the sill.
+
+- id: aconchego_05
+  cap: aconchego
+  p: 2
+  vel: 0.75
+  titulo: Bolas da árvore refletindo as luzes
+  prompt: >-
+    Close-up of red and gold baubles on a Christmas tree reflecting twinkling
+    fairy lights, shallow depth of field, slow rack focus from one ornament
+    to another.
+
+- id: aconchego_06
+  cap: aconchego
+  p: 3
+  vel: 0.75
+  titulo: Casinha de gengibre decorada
+  prompt: >-
+    A gingerbread house decorated with white icing and colorful candies on a
+    wooden table, fairy lights around it, slow orbit.
+
+- id: aconchego_07
+  cap: aconchego
+  p: 2
+  vel: 0.75
+  titulo: Coroa do Advento com quatro velas acesas
+  prompt: >-
+    An Advent wreath of fir branches with four burning red candles, pine
+    cones and red berries on a wooden table, warm dark background, slow
+    orbit.
+
+- id: aconchego_08
+  cap: aconchego
+  p: 3
+  vel: 1.0
+  titulo: Trenzinho rodando em volta da árvore
+  prompt: >-
+    A model train circles around the base of a Christmas tree through a
+    miniature snowy village with tiny lit houses, warm lights, low angle.
+
+- id: aconchego_09
+  cap: aconchego
+  p: 2
+  vel: 0.75
+  titulo: Biscoitos de Natal com açúcar caindo
+  prompt: >-
+    Freshly baked star-shaped Christmas cookies on a baking tray being
+    dusted with powdered sugar that falls like snow, warm kitchen light,
+    close-up.
+
+- id: aconchego_10
+  cap: aconchego
+  p: 3
+  vel: 0.75
+  titulo: Gato dormindo na manta perto da lareira
+  prompt: >-
+    A cat sleeps curled up on a knitted red blanket near a fireplace,
+    Christmas lights softly blurred behind, warm firelight flickering.
+
+- id: aconchego_11
+  cap: aconchego
+  p: 2
+  vel: 0.75
+  titulo: Varanda da cabana com lanternas e neve
+  prompt: >-
+    A wooden cabin porch at night with glowing lanterns, a wreath on the
+    door and rocking chairs with wool blankets, snow falling softly. Slow
+    push toward the door.
+
+- id: aconchego_12
+  cap: aconchego
+  p: 3
+  vel: 0.75
+  titulo: Mesa da ceia posta com velas
+  prompt: >-
+    A table set for Christmas dinner with candles, red napkins, fir
+    garlands, crystal glasses and porcelain plates, warm light, slow push
+    along the table.
+
+- id: aconchego_13
+  cap: aconchego
+  p: 2
+  vel: 0.5
+  titulo: Chamas de velas em copos com pinhas
+  prompt: >-
+    Close-up of candle flames flickering in glass holders surrounded by fir
+    sprigs, pine cones and red berries, dark warm background.
+
+- id: aconchego_14
+  cap: aconchego
+  p: 3
+  vel: 0.75
+  titulo: Globo de neve no parapeito com neve lá fora
+  prompt: >-
+    A snow globe with a tiny alpine village inside, snow swirling within it,
+    sitting on a windowsill while real snow falls outside the window.
+
+- id: aconchego_15
+  cap: aconchego
+  p: 2
+  vel: 0.75
+  titulo: Pés de meia natalina perto do fogo com livro
+  prompt: >-
+    Feet in red knitted Christmas socks resting on a footstool by a
+    fireplace, an open book and a mug of tea on a blanket, cozy warm light.
+
+- id: aconchego_16
+  cap: aconchego
+  p: 3
+  vel: 0.75
+  titulo: Cabana vista de fora com janelas embaçadas
+  prompt: >-
+    A log cabin seen from outside at night in a snowy forest, frosted windows
+    glowing with warm candle light, smoke rising from the chimney, snow
+    falling. Slow push-in.
+
+# ---------------------------------------------------------------------------
+# NATUREZA - natureza nevada
+# ---------------------------------------------------------------------------
+- id: natureza_01
+  cap: natureza
+  p: 1
+  vel: 0.5
+  titulo: Floresta de pinheiros com neve e sol do amanhecer
+  prompt: >-
+    A quiet snowy pine forest at dawn, large snowflakes falling slowly,
+    golden sunlight filtering through the trees, fresh untouched snow.
+    Slow forward glide at walking height.
+
+- id: natureza_02
+  cap: natureza
+  p: 2
+  vel: 0.75
+  titulo: Cervo na clareira nevada
+  prompt: >-
+    A red deer stag stands in a snowy meadow at the edge of a forest, its
+    breath steaming, snow falling. Telephoto shot.
+
+- id: natureza_03
+  cap: natureza
+  p: 2
+  vel: 0.5
+  titulo: Cabana sozinha no vale nevado ao entardecer
+  prompt: >-
+    A small log cabin alone in a vast snowy valley at twilight, warm lit
+    windows and smoke from the chimney, mountains around, snow falling.
+    Locked-off wide shot.
+
+- id: natureza_04
+  cap: natureza
+  p: 2
+  vel: 0.75
+  titulo: Lago congelado com névoa e sol dourado
+  prompt: >-
+    A frozen lake with snow-covered pines along the shore at sunrise, mist
+    drifting over the ice, golden light. Slow pan.
+
+- id: natureza_05
+  cap: natureza
+  p: 3
+  vel: 0.5
+  titulo: Neve caindo em azevinho com frutinhas vermelhas
+  prompt: >-
+    Close-up of snow falling on red holly berries and glossy green holly
+    leaves, soft white background.
+
+- id: natureza_06
+  cap: natureza
+  p: 2
+  vel: 1.0
+  titulo: Raposa vermelha andando na neve funda
+  prompt: >-
+    A red fox trots through deep snow in a winter forest, low angle, snow
+    dusting its fur.
+
+- id: natureza_07
+  cap: natureza
+  p: 2
+  vel: 0.5
+  titulo: Riacho entre pedras nevadas e pingentes de gelo
+  prompt: >-
+    A mountain stream flows between snow-covered rocks and icicles in a
+    winter forest, clear water, soft light.
+
+- id: natureza_08
+  cap: natureza
+  p: 3
+  vel: 0.75
+  titulo: Pinheiros nevados com neve constante ao anoitecer
+  prompt: >-
+    Snow-covered fir trees in steady snowfall at dusk, blue light, a gentle
+    breeze shaking snow off the branches.
+
+- id: natureza_09
+  cap: natureza
+  p: 2
+  vel: 0.5
+  titulo: Passarinho de peito vermelho no galho nevado
+  prompt: >-
+    A robin with an orange-red breast perched on a snowy branch, close-up,
+    snowflakes falling, soft background.
+
+- id: natureza_10
+  cap: natureza
+  p: 3
+  vel: 0.75
+  titulo: Pôr do sol sobre picos acima das nuvens
+  prompt: >-
+    Sunset over a sea of snowy mountain peaks rising above the clouds,
+    golden and pink light. Slow pan.
+
+- id: natureza_11
+  cap: natureza
+  p: 2
+  vel: 0.75
+  titulo: Celeiro de madeira com guirlanda no campo nevado
+  prompt: >-
+    An old wooden barn in a snowy field with a Christmas wreath on its door,
+    snow falling, winter afternoon light.
+
+- id: natureza_12
+  cap: natureza
+  p: 3
+  vel: 0.5
+  titulo: Pingentes de gelo pingando ao sol
+  prompt: >-
+    Macro of icicles dripping from a roof edge in bright winter sunlight,
+    water drops sparkling.
+
+- id: natureza_13
+  cap: natureza
+  p: 2
+  vel: 0.75
+  titulo: Trilha com lanterninhas na floresta de bétulas à noite
+  prompt: >-
+    A path through a snowy birch forest lined with small glowing lanterns at
+    night, snow falling. Slow walk forward along the path.
+
+- id: natureza_14
+  cap: natureza
+  p: 3
+  vel: 0.5
+  titulo: Céu estrelado sobre floresta nevada
+  prompt: >-
+    A starry night sky with the Milky Way above a snowy pine forest, a faint
+    green aurora glow on the horizon. Locked-off wide shot.
