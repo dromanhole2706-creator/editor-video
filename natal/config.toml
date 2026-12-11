@@ -65,9 +65,17 @@ volume_sinos_db = -16
 lufs = -14                # volume final (padrão do YouTube)
 
 [geracao]                 # usado por scripts/gerar_veo.py
-modelo = "veo-3.1-fast-generate-001"
-resolucao = "1080p"
-duracao_s = 8
-paralelo = 2
-# Preço aproximado por segundo gerado (US$), só para estimar. Confira o valor atual no Google Cloud.
-precos = { "veo-3.1-generate-001" = 0.40, "veo-3.1-fast-generate-001" = 0.12, "veo-3.1-lite-generate-001" = 0.08 }
+# backend: "gemini" = chave do Google AI Studio (mais simples de criar)
+#          "vertex" = chave do Google Cloud com a Vertex AI ativada
+backend = "gemini"
+# modelo: "veo-3.1" (melhor e mais caro) | "veo-3.1-fast" (ótimo custo-benefício) | "veo-3.1-lite" (mais barato)
+# (o script descobre sozinho o nome exato disponível na sua chave; também aceita o nome completo)
+modelo = "veo-3.1-fast"
+resolucao = "1080p"       # 720p | 1080p | 4k
+duracao_s = 8             # 4, 6 ou 8 segundos por clipe
+paralelo = 2              # quantos clipes gerar ao mesmo tempo
+
+[geracao.precos]          # US$ por segundo gerado, aproximado, só para estimar. Confira o preço atual no Google.
+standard = { "720p" = 0.40, "1080p" = 0.40, "4k" = 0.60 }
+fast = { "720p" = 0.10, "1080p" = 0.12, "4k" = 0.30 }
+lite = { "720p" = 0.05, "1080p" = 0.08 }

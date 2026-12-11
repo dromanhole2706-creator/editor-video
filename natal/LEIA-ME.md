@@ -37,14 +37,14 @@ neste ambiente). O modelo abaixo segue a sua descrição e o padrão desse tipo 
 | Natureza na neve | floresta, lagos congelados, raposa, cervo | IA + câmera |
 | Aconchego | lareira, chocolate quente, janela com neve | IA |
 
-A ordem e os nomes ficam em `config.toml` (lista `capitulos`). O roteiro completo das 150 cenas
+A ordem e os nomes ficam em `config.toml` (lista `capitulos`). O roteiro completo das 147 cenas
 de IA, com a descrição de cada uma, está em `roteiro/cenas.yaml`.
 
 ## O que tem nesta pasta
 
 | Arquivo | Para que serve |
 |---|---|
-| `roteiro/cenas.yaml` | as 150 cenas de IA (prioridade 1 = piloto, 2 = principal, 3 = extra) |
+| `roteiro/cenas.yaml` | as 147 cenas de IA (prioridade 1 = piloto, 2 = principal, 3 = extra) |
 | `scripts/gerar_veo.py` | gera os clipes no Google Veo, retoma de onde parou, faz folha de contato de cada clipe |
 | `scripts/natal.py` | monta o vídeo: plano, prévia, render 4K, música e sininhos |
 | `scripts/sinos.py` | cria os sininhos (som sintetizado aqui, sem direitos autorais) |
@@ -59,6 +59,18 @@ Pastas criadas durante o trabalho (não vão para o GitHub, que é público):
 ### 1. Clipes de IA
 
 Gerados com o Google Veo 3.1 em 1080p e depois ampliados para 4K na montagem.
+
+Precisa de uma chave de API do Google com faturamento ativo (o Veo é pago por segundo gerado):
+
+- **Mais simples, Google AI Studio:** entre em aistudio.google.com com a conta Google, clique em
+  "Get API key" e crie a chave; em seguida ative o faturamento do projeto (nível pago).
+  No `config.toml`: `backend = "gemini"` (já é o padrão).
+- **Alternativa, Google Cloud:** console.cloud.google.com, crie um projeto, ative o faturamento e a
+  API "Vertex AI", e crie a chave em APIs e serviços, Credenciais, restrita à Vertex AI.
+  No `config.toml`: `backend = "vertex"` (e `pip install google-genai`).
+
+Nunca cole a chave em chat, e-mail ou no GitHub. Na sessão do Claude ela é guardada num formulário
+seguro; no seu PC, coloque na variável de ambiente `GOOGLE_API_KEY`.
 
 ```bash
 python scripts/gerar_veo.py --estimar          # quantidade e custo aproximado
@@ -124,7 +136,7 @@ sininho discreto em cada virada de bloco. Sem músicas na pasta, ele grava só
 
 1. Python 3.12 em python.org (marque "Add python.exe to PATH" na instalação).
 2. ffmpeg: no PowerShell, `winget install Gyan.FFmpeg` (feche e abra o terminal depois).
-3. `pip install pyyaml numpy` (e `google-genai` se for gerar clipes no próprio PC).
+3. `pip install pyyaml numpy` (e `google-genai` só se for usar `backend = "vertex"`).
 4. Abra o terminal na pasta `natal/` e rode os comandos acima.
 
 Com placa NVIDIA, troque em `config.toml` → `codec = "h264_nvenc"`: o render fica bem mais rápido.
@@ -136,4 +148,5 @@ Com placa NVIDIA, troque em `config.toml` → `codec = "h264_nvenc"`: o render f
 - `crossfade_s`: duração das fusões (1,5 s é discreto; 2,5 s fica mais "sonhador").
 - `[look]`: saturação, contraste e o quanto puxar para o dourado.
 - `[ia] grao` e `nitidez`: aproximam a IA da textura da câmera.
-- `[geracao]`: modelo do Veo, resolução, quantos clipes gerar ao mesmo tempo, preço por segundo.
+- `[geracao]`: tipo de chave (`backend`), modelo (`veo-3.1`, `veo-3.1-fast` ou `veo-3.1-lite`),
+  resolução, quantos clipes gerar ao mesmo tempo e preço aproximado por segundo.

@@ -12,12 +12,14 @@ Exemplos (a partir da pasta natal/):
   python scripts/gerar_veo.py --rejeitar mercado_07     # marca como reprovado (sai da montagem)
   python scripts/gerar_veo.py --listar-modelos
 
-Chave: variável de ambiente GOOGLE_API_KEY (chave do Google Cloud com a API Vertex AI ativa).
+Chave: variável de ambiente GOOGLE_API_KEY (ou GEMINI_API_KEY).
 Na sessão de nuvem do Claude a chave é injetada pela rede e não precisa estar no ambiente.
 
-Backends:
-  vertex  (padrão) Google Cloud / Vertex AI (aiplatform.googleapis.com) com chave de API
-  gemini  API do Google AI Studio (generativelanguage.googleapis.com), se a sua conta ainda tiver Veo
+Backends (config.toml, [geracao] backend, ou --backend):
+  gemini  (padrão) chave do Google AI Studio (generativelanguage.googleapis.com), conta com faturamento
+  vertex  chave do Google Cloud com a Vertex AI ativada (aiplatform.googleapis.com), usa: pip install google-genai
+
+Modelo: "veo-3.1", "veo-3.1-fast" ou "veo-3.1-lite"; o script procura o nome exato disponível na chave.
 """
 from __future__ import annotations
 
@@ -44,7 +46,11 @@ except ModuleNotFoundError:
 
 ROOT = Path(__file__).resolve().parents[1]
 PLACEHOLDER_KEY = "AIzaSy-chave-injetada-pela-rede-0000000"
+GEMINI_BASE = os.environ.get("VEO_GEMINI_BASE", "https://generativelanguage.googleapis.com/v1beta")
+FAMILIAS = ("veo-3.1-lite", "veo-3.1-fast", "veo-3.1")
+PRECO_CHAVE = {"veo-3.1-lite": "lite", "veo-3.1-fast": "fast", "veo-3.1": "standard"}
 _lock = threading.Lock()
+_AJUSTES: dict = {}   # parâmetros que a API recusou uma vez (vale para os próximos pedidos)
 
 
 def log(msg: str) -> None:
@@ -149,22 +155,99 @@ def gen_vertex(model: str, prompt: str, negative: str, res: str, dur: int, seed:
     raise RuntimeError(f"resposta sem o arquivo do vídeo (uri={getattr(video, 'uri', None)})")
 
 
+class ApiError(RuntimeError):
+    def __init__(self, code: int, text: str):
+        super().__init__(f"HTTP {code}: {text[:500]}")
+        self.code, self.text = code, text
+
+
 def _http(method: str, url: str, body: dict | None = None, raw: bool = False, timeout: int = 120):
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(url, data=data, method=method, headers={
         "x-goog-api-key": api_key(), "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        payload = r.read()
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            payload = r.read()
+    except urllib.error.HTTPError as exc:
+        try:
+            text = exc.read().decode(errors="replace")
+        except Exception:  # noqa: BLE001
+            text = ""
+        raise ApiError(exc.code, text) from None
     return payload if raw else json.loads(payload or b"{}")
+
+
+def familia(model: str) -> str:
+    name = model.split("/")[-1]
+    for fam in FAMILIAS:
+        if name == fam or name.startswith(fam + "-generate"):
+            return fam
+    return name
+
+
+def preco_por_segundo(g: dict, model: str, res: str) -> float:
+    entry = (g.get("precos") or {}).get(PRECO_CHAVE.get(familia(model), model))
+    if isinstance(entry, dict):
+        return float(entry.get(res) or 0)
+    return float(entry or 0)
+
+
+def listar_modelos_gemini() -> list[str]:
+    names, token = [], ""
+    while True:
+        r = _http("GET", f"{GEMINI_BASE}/models?pageSize=1000" + (f"&pageToken={token}" if token else ""))
+        names += [m.get("name", "").split("/", 1)[-1] for m in r.get("models", [])]
+        token = r.get("nextPageToken") or ""
+        if not token:
+            return names
+
+
+def resolver_modelo(backend: str, model: str) -> str:
+    """Troca a família (ex.: veo-3.1-fast) pelo nome exato que a chave oferece."""
+    fam = familia(model)
+    if backend == "vertex":
+        return model if "-generate" in model else f"{fam}-generate-001"
+    try:
+        names = listar_modelos_gemini()
+    except Exception as exc:  # noqa: BLE001
+        log(f"(não consegui listar os modelos: {str(exc)[:200]})")
+        return model if "-generate" in model else f"{fam}-generate-preview"
+    if model in names:
+        return model
+    cands = [n for n in names if n.startswith(fam + "-generate")]
+    if not cands:
+        veo = ", ".join(n for n in names if "veo" in n) or "nenhum"
+        sys.exit(f"A chave não oferece o modelo {fam}. Modelos Veo disponíveis: {veo}")
+    ga = sorted((n for n in cands if "preview" not in n), reverse=True)
+    pv = sorted((n for n in cands if "preview" in n), reverse=True)
+    return (ga or pv)[0]
 
 
 def gen_gemini(model: str, prompt: str, negative: str, res: str, dur: int, seed: int,
                lossless: bool) -> bytes:
-    base = "https://generativelanguage.googleapis.com/v1beta"
+    base = GEMINI_BASE
     params = {"aspectRatio": "16:9", "resolution": res, "durationSeconds": dur,
               "negativePrompt": negative, "personGeneration": "allow_all", "seed": seed}
-    op = _http("POST", f"{base}/models/{model}:predictLongRunning",
-               {"instances": [{"prompt": prompt}], "parameters": params})
+    params.update(_AJUSTES)
+    for key, value in list(params.items()):
+        if value is None:
+            params.pop(key)
+    body = {"instances": [{"prompt": prompt}], "parameters": params}
+    for _ in range(3):
+        try:
+            op = _http("POST", f"{base}/models/{model}:predictLongRunning", body)
+            break
+        except ApiError as exc:
+            low = exc.text.lower()
+            if exc.code == 400 and "person" in low and params.get("personGeneration") == "allow_all":
+                params["personGeneration"] = _AJUSTES["personGeneration"] = "allow_adult"
+            elif exc.code == 400 and "seed" in low and "seed" in params:
+                params.pop("seed")
+                _AJUSTES["seed"] = None
+            else:
+                raise
+    else:
+        raise RuntimeError("a API recusou os parâmetros do pedido")
     name = op["name"]
     t0 = time.time()
     while not op.get("done"):
@@ -264,11 +347,12 @@ def main() -> None:
     ap.add_argument("--aprovar", default="", help="desfaz a reprovação")
     ap.add_argument("--estimar", action="store_true", help="só mostra quantidade e custo aproximado")
     ap.add_argument("--listar-modelos", action="store_true")
-    ap.add_argument("--modelo", default=g.get("modelo", "veo-3.1-fast-generate-001"))
+    ap.add_argument("--modelo", default=g.get("modelo", "veo-3.1-fast"),
+                    help="veo-3.1 | veo-3.1-fast | veo-3.1-lite (ou o nome completo)")
     ap.add_argument("--resolucao", default=g.get("resolucao", "1080p"), choices=["720p", "1080p", "4k"])
     ap.add_argument("--duracao", type=int, default=int(g.get("duracao_s", 8)))
     ap.add_argument("--paralelo", type=int, default=int(g.get("paralelo", 2)))
-    ap.add_argument("--backend", default="vertex", choices=sorted(BACKENDS))
+    ap.add_argument("--backend", default=g.get("backend", "gemini"), choices=sorted(BACKENDS))
     ap.add_argument("--lossless", action="store_true", help="pede o arquivo sem compressão (maior)")
     args = ap.parse_args()
 
@@ -281,11 +365,14 @@ def main() -> None:
             return
 
     if args.listar_modelos:
-        from google import genai
-        client = genai.Client(enterprise=(args.backend == "vertex"), api_key=api_key())
-        for m in client.models.list():
-            if "veo" in (m.name or "").lower():
-                log(m.name)
+        if args.backend == "gemini":
+            names = listar_modelos_gemini()
+        else:
+            from google import genai
+            names = [m.name or "" for m in genai.Client(enterprise=True, api_key=api_key()).models.list()]
+        for n in names:
+            if "veo" in n.lower():
+                log(n)
         return
 
     data = load_roteiro()
@@ -308,12 +395,14 @@ def main() -> None:
     if args.limite:
         todo = todo[: args.limite]
 
-    price = float((g.get("precos") or {}).get(args.modelo, 0) or 0)
+    price = preco_por_segundo(g, args.modelo, args.resolucao)
     secs = len(todo) * args.duracao
     log(f"{len(todo)} clipe(s) para gerar = {secs} s de vídeo com {args.modelo} em {args.resolucao}"
         + (f" (~US$ {secs * price:.2f}, preço aproximado)" if price else ""))
     if args.estimar or not todo:
         return
+    args.modelo = resolver_modelo(args.backend, args.modelo)
+    log(f"Modelo: {args.modelo} (backend {args.backend})")
 
     with ThreadPoolExecutor(max_workers=max(1, args.paralelo)) as ex:
         futures = [ex.submit(generate_one, cfg, args, sc, data["estilo_base"], data["negativo"]) for sc in todo]
