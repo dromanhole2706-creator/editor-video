@@ -648,7 +648,7 @@ def frame_at(t):
     if 12.55 <= t < 14.77:
         sc = 1.0 + 0.45 * (1 - ease_out_cubic(min(1, (t - 12.55) / 0.22)))
         blit(canvas, num_sprite(25, 410), W / 2, 560, sc, min(1.0, (14.77 - t) / 0.1))
-    t10 = word_time("10", 1)
+    t10 = max(word_time("10", 1), 14.82)   # never before the 14.80 cut (25% shot ends 14.77)
     if t10 <= t < 17.83:
         p = (t - t10) / 0.32
         n = 10 if p >= 1 else int(round(10 * ease_out_cubic(p)))

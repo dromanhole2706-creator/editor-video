@@ -7,7 +7,7 @@ Music is synthesised here (no samples): an alarm stab + impact on the frame-0
 reveal (12.55 s), a ticking clock under "so ate o fim do ano" and an end hit.
 Narration chunks are placed from vo_chunks.json (same map the video uses).
 
-Usage: python3 audio.py out.wav
+Usage: python3 audio.py out.wav [chunks.json]   (default: vo_chunks.json)
 """
 import json, subprocess, sys
 from pathlib import Path
@@ -17,7 +17,7 @@ from scipy.io import wavfile
 
 SR = 48000
 here = Path(__file__).parent
-cfg = json.load(open(here / "vo_chunks.json"))
+cfg = json.load(open(sys.argv[2] if len(sys.argv) > 2 else here / "vo_chunks.json"))
 DUR = cfg["dur"]
 N = int(SR * DUR)
 rng = np.random.default_rng(11)

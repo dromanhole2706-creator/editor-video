@@ -55,3 +55,19 @@ Saída: `out/mesas_ultima_chamada_v2_9x16.mp4` (23 s). A v1 está no histórico 
 >
 > ⏳ Só até o fim do ano. Garanta a sua antes que acabe!
 > 👉 Clique em "Enviar mensagem" e fale com a gente agora.
+
+## v3: teste de outra voz (pedido "Testar outra voz", 21/12)
+- Mesma edição, mesmo roteiro e mesmos textos da v2. Só a narração muda.
+- Teste comparativo: `out/mesas_teste_de_vozes.mp4`. Cada voz lê o começo do anúncio já mixada com a trilha:
+  - VOZ 1: masculina grave, firme e expressiva (en-US-AndrewMultilingualNeural falando pt-BR). **É a usada na v3.**
+  - VOZ 2: masculina, a mais grave (en-AU-WilliamMultilingualNeural).
+  - VOZ 3: masculina, mais leve (en-US-BrianMultilingualNeural).
+  - VOZ 4: feminina, enérgica (pt-BR-FranciscaNeural).
+  - V2: a voz atual (pt-BR-AntonioNeural).
+- `voice_fit.py` gera cada frase separada e acelera só o necessário para ela caber no trecho dela na edição. Com isso, trocar a voz não exige remontar o vídeo.
+- Para trocar a voz:
+  1. `python3 voice_fit.py NOME VOZ`.
+  2. Transcrever o resultado para tirar os tempos das palavras.
+  3. Atualizar `vo_chunks.json`.
+  4. Rodar `render.py` e `audio.py`.
+- Saída: `out/mesas_ultima_chamada_v3_9x16.mp4` (23 s).
