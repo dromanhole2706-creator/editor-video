@@ -31,3 +31,27 @@ python3 render.py            # vídeo sem áudio -> build/video.mp4
 python3 audio.py build/mix.wav
 # mux + loudnorm -14 LUFS -> out/mesas_ultima_chamada_9x16.mp4
 ```
+
+---
+
+## v2 — ajustes pedidos (áudios de 21/12, 11h12)
+- Faixa fixa no vídeo todo, estilo **fita de isolamento preta e amarela** (cores da MD), rolando "ÚLTIMA CHAMADA ■ ATÉ 25% OFF ■ 18X SEM JUROS".
+- **Colagem** com 5 mesas diferentes juntas ("São vários modelos").
+- **Gancho mais forte**: abre no 1º quadro com duas fitas cruzadas em X + "PARA TUDO!" + alarme.
+- **Voz mais impactante**: locutor masculino, mais rápido e com mais pegada.
+- Destaques em amarelo/preto no lugar do vermelho.
+
+### Roteiro v2
+> Para tudo! Última chamada do ano, pra quem quer mesa grande! Mesas de oito, dez lugares ou mais, com até vinte e cinco por cento de desconto! São vários modelos, com acabamento premium, pra receber a família inteira. Vinte e cinco por cento de desconto à vista, ou dez por cento em até dezoito vezes sem juros no cartão! Mas corre, que é só até o fim do ano. Garanta a sua!
+
+Saída: `out/mesas_ultima_chamada_v2_9x16.mp4` (23 s). A v1 está no histórico do git.
+
+### Copy do anúncio (v2)
+> 🚨 PARA TUDO! Última chamada do ano pra quem quer mesa grande!
+>
+> Mesas de 8, 10 lugares ou mais, com acabamento premium, pra receber a família inteira. São vários modelos com até 25% de desconto:
+> ✅ 25% de desconto à vista
+> ✅ 10% de desconto em até 18x sem juros no cartão
+>
+> ⏳ Só até o fim do ano. Garanta a sua antes que acabe!
+> 👉 Clique em "Enviar mensagem" e fale com a gente agora.
