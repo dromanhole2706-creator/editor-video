@@ -1,0 +1,4 @@
+{"voice": "vo/narracao.mp3",
+ "note": "source_start, source_end, output_start (seconds) for each narration chunk",
+ "chunks": [[0.00, 2.10, 0.25], [2.15, 3.30, 2.36], [3.30, 8.24, 3.85], [8.24, 10.19, 8.86],
+            [10.19, 15.51, 11.40], [15.51, 16.70, 16.85], [16.70, 18.60, 18.10]]}

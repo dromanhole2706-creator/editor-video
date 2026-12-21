@@ -6,3 +6,6 @@ edit/
 *.mp4
 sante/build/
 colares/build/
+mesas/build/
+mesas/src/*.ogg
+__pycache__/
