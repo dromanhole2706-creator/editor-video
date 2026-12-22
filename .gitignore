@@ -12,3 +12,4 @@ __pycache__/
 drone/projects/*/data/
 drone/projects/*/build/
 drone/out/
+drone/data/
