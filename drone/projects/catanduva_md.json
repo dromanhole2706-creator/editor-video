@@ -1,0 +1,57 @@
+{
+ "name": "catanduva_md",
+ "city": "Catanduva",
+ "region_label": "CATANDUVA E REGIÃO",
+ "store": "MD",
+ "center": [
+  -21.1331,
+  -48.9713
+ ],
+ "target": [
+  -21.1331,
+  -48.9713
+ ],
+ "target_note": "PROVISÓRIO: centro da cidade. Trocar pela coordenada exata da loja (link do Google Maps).",
+ "epsg": 32722,
+ "date": "2026-11-04",
+ "fill_date": "2026-10-20",
+ "path": {
+  "t_fly": 4.6,
+  "t_dive": 0.9,
+  "d0": 32000,
+  "e0": 72,
+  "a0": 235,
+  "d1": 5200,
+  "e1": 33,
+  "a1": 190,
+  "d2": 600,
+  "e2": 58,
+  "fov": 60,
+  "fov_dive": 76
+ },
+ "vo": [
+  {
+   "file": "vo/l1.mp3",
+   "at": 0.2
+  },
+  {
+   "file": "vo/l2.mp3",
+   "at": 3.0
+  },
+  {
+   "file": "vo/l3.mp3",
+   "at": 5.62
+  },
+  {
+   "file": "vo/l4.mp3",
+   "at": 7.05
+  }
+ ],
+ "voice": "en-US-AndrewMultilingualNeural +12% (VOZ 1)",
+ "script": [
+  "Você que é de Catanduva e região...",
+  "Já tá sabendo?",
+  "É a última semana!",
+  "Última chamada pros móveis do Eme Dê!"
+ ]
+}

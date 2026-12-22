@@ -71,3 +71,15 @@ Saída: `out/mesas_ultima_chamada_v2_9x16.mp4` (23 s). A v1 está no histórico 
   3. Atualizar `vo_chunks.json`.
   4. Rodar `render.py` e `audio.py`.
 - Saída: `out/mesas_ultima_chamada_v3_9x16.mp4` (23 s).
+
+## Teste "drone em Catanduva" (áudio de 21/12, 15h09)
+- Pedido: um vídeo como se fosse um drone entrando em Catanduva, mostrando o relevo, e indo direto na MD. A fala é "você que é de Catanduva e região… é a última semana, última chamada…".
+- O objetivo é testar o formato e, se der certo, repetir com outros clientes.
+- Feito em `drone/` (veja `drone/README.md`). A saída é `drone/out/catanduva_md_drone_9x16.mp4`, com 20 s.
+- Estrutura:
+  1. Voo 3D sobre imagem de satélite e relevo reais, com "VOCÊ DE CATANDUVA E REGIÃO" e "JÁ TÁ SABENDO?".
+  2. Pin "MD" pousa sobre a loja, seguido de mergulho e flash.
+  3. Entrada na loja com as fitas: "É A ÚLTIMA SEMANA!" e "ÚLTIMA CHAMADA PROS MÓVEIS DO MD".
+  4. Emenda com a v3 a partir do "25%".
+- Narração nova com a VOZ 1: "Você que é de Catanduva e região... Já tá sabendo? É a última semana! Última chamada pros móveis do MD!"
+- **Pendente:** a posição exata da loja. O pin está provisoriamente no centro da cidade. Num diretório (Telelistas) aparece "MD Móveis Store, Parque das Américas, 142, Centro", mas isso não foi confirmado.

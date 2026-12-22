@@ -9,3 +9,6 @@ colares/build/
 mesas/build/
 mesas/src/*.ogg
 __pycache__/
+drone/projects/*/data/
+drone/projects/*/build/
+drone/out/
