@@ -29,9 +29,11 @@ OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
 
 T_FLY, T_DIVE = CFG["path"]["t_fly"], CFG["path"]["t_dive"]
 T_CUT = T_FLY + T_DIVE           # dive ends, the store begins
-T_S2, T_S3 = 7.0, 8.3            # store cuts
+T_S2 = CFG.get("t_s2", 7.0)       # store cuts
+T_S3 = T_S2 + 1.3
 T_PIN = 2.80                     # the store pin drops in (after the city headline)
-INTRO = 9.6                      # join with the tables ad at its 25% drop
+INTRO = CFG.get("intro", 9.6)     # join with the tables ad at its 25% drop
+T_BRK = INTRO - 0.6              # E-chord break with ticks before the join
 TAIL_F0 = 377                    # first frame of the 25% shot in the tables ad (12.567 s)
 NF_INTRO = int(round(INTRO * FPS))
 NF = NF_INTRO + (R.NF - TAIL_F0)
@@ -67,7 +69,7 @@ def build_elements():
     E.append(El(st("JÁ TÁ", "black", 170), W / 2, 470, T(1, "já"), 4.55, "pop", 0.2))
     E.append(El(st("SABENDO?", "black", 170, R.YEL, maxw=1000), W / 2, 655, T(1, "sabendo"), 4.55, "pop", 0.2))
     # store
-    E.append(El(st("É A ÚLTIMA", "black", 150), W / 2, 500, max(T(2, "é"), T_CUT + 0.03), T_S2 - 0.04, "slam", 0.18, dur_out=0.08))
+    E.append(El(st("É A ÚLTIMA", "black", 150), W / 2, 500, max(VO[2]["at"], T_CUT + 0.03), T_S2 - 0.04, "slam", 0.18, dur_out=0.08))
     E.append(El(st("SEMANA!", "black", 240, R.YEL, maxw=1000), W / 2, 715, T(2, "semana"), T_S2 - 0.04, "slam", 0.18, dur_out=0.08))
     o = INTRO - 0.12
     E.append(El(st("ÚLTIMA", "black", 200), W / 2, 500, max(T(3, "última"), T_S2 + 0.03), o, "slam", 0.18))
@@ -221,7 +223,7 @@ def store_frame(t):
     shot = next(s for s in STORE if s["t0"] <= t < s["t1"] + 1e-9)
     R.prepare(shot)
     img = R.render_view(shot, t, W, H)
-    dim = 0.28 if t < T_S2 else (0.22 if t < 9.0 else 0.10)
+    dim = 0.28 if t < T_S2 else (0.22 if t < T_BRK else 0.10)
     img = img * R.VIGN * (1 - 0.55 * R.TOP_G) * (1 - dim)
     flash, (sx, sy) = hit_fx(t)
     if sx or sy:
@@ -296,7 +298,7 @@ def make_audio():
     S.place(fx, S.impact(1.1, 2.0), T_CUT)
     # store: the tables-ad groove (120 BPM, A minor) -> E break -> the ad's 25% drop
     CH = {"Am": (45, [57, 60, 64, 69]), "F": (41, [57, 60, 65, 69]), "E": (40, [56, 59, 64, 68])}
-    bars = [(T_CUT, "Am", "full"), (T_CUT + 2.0, "F", "full"), (9.0, "E", "break")]
+    bars = [(T_CUT, "Am", "full"), (T_CUT + 2.0, "F", "full"), (T_BRK, "E", "break")]
     for bi, (b0, ch, kind) in enumerate(bars):
         b1 = bars[bi + 1][0] if bi + 1 < len(bars) else INTRO
         root, tones = CH[ch]
@@ -318,7 +320,7 @@ def make_audio():
     S.place(fx, S.impact(0.30), T_S2)
 
     plk = S.ss.sosfilt(S.sos("lowpass", 4200), plk)
-    plk[int(9.0 * SR):] = S.ss.sosfilt(S.sos("lowpass", 1200), plk[int(9.0 * SR):])
+    plk[int(T_BRK * SR):] = S.ss.sosfilt(S.sos("lowpass", 1200), plk[int(T_BRK * SR):])
     pad = S.ss.sosfilt(S.sos("lowpass", 2600), pad)
     bass = S.ss.sosfilt(S.sos("lowpass", 420), bass)
     pump = np.ones(N)
@@ -334,7 +336,7 @@ def make_audio():
     Rr = dry + np.roll(plk_d, int(0.007 * SR)) * 0.38 * pump + pad * 0.30 * pump + ticks * 0.5 + fx * 0.6 + 0.35 * wetR
     music = np.stack([L, Rr], 1)
     music *= np.minimum(1, t / 0.01)[:, None]
-    seg = slice(int(T_CUT * SR), int(9.0 * SR))
+    seg = slice(int(T_CUT * SR), int(T_BRK * SR))
     speech = np.abs(voice) > 0.02
     vrms = np.sqrt(np.mean(voice[speech] ** 2)); mrms = np.sqrt(np.mean(music[seg] ** 2))
     music *= (vrms / mrms) * 10 ** (-12 / 20)

@@ -1,0 +1,4 @@
+{"take": "projects/catanduva_md/vo/take_c31.wav",
+ "note": "Qwen3-TTS VoiceDesign, seed 31, instrução de conversa animada e rápida (ver voice.py); uma tomada só, cortada nas pausas",
+ "intro": [[0.25, 2.81], [2.95, 3.85], [4.05, 5.0], [5.28, 7.70]],
+ "tail": [[8.02, 13.75, 1.06], [14.1, 16.02, 1.0], [16.06, 16.95, 1.0]]}

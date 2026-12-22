@@ -5,14 +5,17 @@
   python3 voice.py clone ref.wav "<texto do ref.wav>" "<texto>" saida.wav [seed]
       lê outra fala na MESMA voz de ref.wav (use um trecho de 5-6 s de uma tomada do 'design')
 
-Fluxo usado no teste de Catanduva:
-1. 'design' com o roteiro inteiro e a descrição abaixo. Gere algumas sementes e fique com a mais clara.
-2. Recorte os primeiros ~5,7 s dessa tomada como referência e use 'clone' para as frases curtas que
-   precisam de respiro próprio ("Já tá sabendo?" etc.). Assim todas as falas ficam com o mesmo locutor.
+Fluxo usado no teste de Catanduva: 'design' com o roteiro inteiro e a descrição abaixo, várias sementes.
+Fique com a tomada que cabe no tempo e corte-a com assemble_voice.py. Use 'clone' só para refazer uma fala
+isolada na mesma voz.
 
-Descrição usada (em chinês, que o modelo segue melhor):
-  男声。一位三十五岁左右的巴西男性广告配音员，男中音，声音低沉、温暖、浑厚有磁性。语速偏快，热情洋溢，
-  带着促销的紧迫感，面带微笑地说，像真实的电台零售广告，非常自然、真实，不机械。
+Descrição que soou mais humana (em chinês, que o modelo segue melhor). Ela pede tom de áudio animado para
+um amigo, não de locutor:
+  男声，三十多岁的巴西男人，圣保罗州内陆口音，声音低沉温暖。像兴奋地给朋友发语音分享好消息：口语化、轻松、亲切、
+  面带微笑，语速快，句子之间只有很短的自然停顿和换气，语调有起伏，非常真实自然，完全不像播音员或机器人。
+Comece o roteiro com uma interjeição ("Ô, você que é de...") para soar falado.
+Gere de 4 a 8 sementes e fique com a que cabe no tempo, sobretudo a frase do 25%, que precisa caber em uns 5,2 s.
+Depois corte essa tomada única com assemble_voice.py. Ela fica mais natural que colar frases geradas separadas.
 Escreva números por extenso ("vinte e cinco por cento") e siglas como se falam ("Eme Dê").
 Cerca de 2 min por tomada longa e 15 s por frase curta, com 4 núcleos.
 """

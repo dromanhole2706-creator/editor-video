@@ -28,14 +28,14 @@ imagens da loja.
 2. Baixe os dados: `python3 fetch_data.py projects/<nome>.json`.
 3. Gere as falas em `projects/<nome>/vo/` com `voice.py` (voz aberta Qwen3-TTS, Apache 2.0, bem mais
    natural que a voz da Microsoft):
-   - use `design` com o roteiro inteiro;
-   - use `clone` para as frases curtas, na mesma voz;
-   - rode a transcrição para criar `lines_q.json`, com o início e os tempos de cada palavra;
-   - ajuste `vo[].at`, o instante em que cada fala começa.
+   - use `design` com o roteiro inteiro, em tom de conversa (veja a descrição em `voice.py`);
+   - anote em `projects/<nome>/voice_spec.json` os trechos de cada fala, cortando nas pausas;
+   - rode `python3 assemble_voice.py projects/<nome>.json projects/<nome>/voice_spec.json`. Ele corta a
+     tomada, transcreve cada fala, calcula os instantes no vídeo e monta o final com a mesma voz;
+   - remixe o final: `(cd ../mesas && python3 audio.py build/mix_drone.wav vo_chunks_drone.json)`.
 
    Escreva a marca do jeito que se fala ("Eme Dê Móveis Store") e os números por extenso.
-   A voz humana de verdade continua sendo a melhor opção. Se o cliente ou a agência gravar as
-   frases no WhatsApp, é só trocar os arquivos q1..q4.
+   Se um dia houver uma gravação humana, é só trocar os arquivos q1..q4.
 4. Ajuste os textos e as cenas da loja em `compose.py`:
    - `build_elements`, para os textos;
    - `STORE`, para as cenas.
@@ -58,3 +58,4 @@ O voo leva cerca de 1,5 s por quadro com 4 núcleos. O vídeo inteiro de 20 s sa
   - trilha e mixagem final.
 - `synth.py`: instrumentos da trilha, com o mesmo timbre do anúncio das mesas.
 - `voice.py`: locução com voz aberta. Pode desenhar uma voz nova por descrição ou clonar essa voz para outras frases.
+- `assemble_voice.py`: corta uma tomada contínua nas falas do vídeo e prepara as falas da abertura e do final.

@@ -90,3 +90,9 @@ O cliente achou a fala "muito computadorizada" e pediu o nome certo da loja: **M
 - O final do vídeo também ganhou essa voz, por `vo_chunks_drone.json` e `build/mix_drone.wav`. O `render.py` aceita `MESAS_VO=<mapa>`.
 - A fala virou "Última chamada pros móveis da MD Móveis Store!".
 - Na tela, entra "PROS MÓVEIS DA / MD MÓVEIS STORE" e, no cartão final, "MD MÓVEIS STORE / CATANDUVA • SP".
+
+### Ajuste de 22/12, 2ª tentativa ("voz mais humanizada, menos robótica")
+- Nova tomada única (Qwen3-TTS, semente 31) em tom de conversa animada, como um áudio para um amigo, começando com "Ô, você que é de Catanduva...".
+- Ela foi cortada só nas pausas naturais, sem colar frases geradas separadas.
+- A frase do 25% foi acelerada 6% para caber no tempo da cena.
+- Também foi testado o modelo Chatterbox multilíngue. Ele trocou palavras ("Até a última semana", "AM The Móvel Store") e foi descartado.
