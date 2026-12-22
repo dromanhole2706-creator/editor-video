@@ -83,3 +83,10 @@ Saída: `out/mesas_ultima_chamada_v2_9x16.mp4` (23 s). A v1 está no histórico 
   4. Emenda com a v3 a partir do "25%".
 - Narração nova com a VOZ 1: "Você que é de Catanduva e região... Já tá sabendo? É a última semana! Última chamada pros móveis do MD!"
 - **Pendente:** a posição exata da loja. O pin está provisoriamente no centro da cidade. Num diretório (Telelistas) aparece "MD Móveis Store, Parque das Américas, 142, Centro", mas isso não foi confirmado.
+
+### Ajuste de 22/12, 14h39
+O cliente achou a fala "muito computadorizada" e pediu o nome certo da loja: **MD Móveis Store**.
+- A voz mudou para um locutor masculino com voz aberta (Qwen3-TTS, Apache 2.0). Ele lê o roteiro todo numa tomada só. As frases curtas foram clonadas da mesma voz.
+- O final do vídeo também ganhou essa voz, por `vo_chunks_drone.json` e `build/mix_drone.wav`. O `render.py` aceita `MESAS_VO=<mapa>`.
+- A fala virou "Última chamada pros móveis da MD Móveis Store!".
+- Na tela, entra "PROS MÓVEIS DA / MD MÓVEIS STORE" e, no cartão final, "MD MÓVEIS STORE / CATANDUVA • SP".

@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, BUILD = f"{ROOT}/src", f"{ROOT}/build"
-CFG = json.load(open(f"{ROOT}/vo_chunks.json"))
+CFG = json.load(open(os.path.join(ROOT, os.environ.get("MESAS_VO", "vo_chunks.json"))))   # MESAS_VO: alternative narration map
 W, H, FPS = 1080, 1920, 30
 DUR = CFG["dur"]
 NF = int(round(DUR * FPS))

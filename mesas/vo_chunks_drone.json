@@ -1,0 +1,43 @@
+{
+ "voice": "vo/narracao_drone.flac",
+ "words": "vo/words_drone.json",
+ "note": "v3 (voz masculina grave, en-US-AndrewMultilingualNeural falando pt-BR, frases ajustadas por voice_fit.py). source_start, source_end, output_start (s) of each narration chunk",
+ "dur": 23.0,
+ "chunks": [
+  [
+   0.25,
+   0.891,
+   0.05
+  ],
+  [
+   1.241,
+   3.997,
+   0.89
+  ],
+  [
+   4.347,
+   8.641,
+   3.8
+  ],
+  [
+   8.991,
+   12.876,
+   8.39
+  ],
+  [
+   14.33,
+   19.3,
+   12.55
+  ],
+  [
+   20.02,
+   21.88,
+   18.1
+  ],
+  [
+   22.05,
+   23.07,
+   20.21
+  ]
+ ]
+}

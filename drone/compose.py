@@ -13,14 +13,16 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+CFGP = sys.argv[1]
+CFG = json.load(open(CFGP))
+# narration map of the tables ad used for the tail (lets the tail carry the same voice as the intro)
+os.environ.setdefault("MESAS_VO", CFG.get("tail_vo", "vo_chunks.json"))
 sys.path.insert(0, os.path.join(HERE, "..", "mesas"))
 import render as R                       # noqa: E402  the tables-ad renderer
 from flyover import Flyover              # noqa: E402
 import synth as S                        # noqa: E402
 
 W, H, FPS = R.W, R.H, R.FPS
-CFGP = sys.argv[1]
-CFG = json.load(open(CFGP))
 PROJ = os.path.join(os.path.dirname(os.path.abspath(CFGP)), CFG["name"])
 BUILD = f"{PROJ}/build"; os.makedirs(BUILD, exist_ok=True)
 OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
@@ -35,7 +37,7 @@ NF_INTRO = int(round(INTRO * FPS))
 NF = NF_INTRO + (R.NF - TAIL_F0)
 
 # ------------------------------------------------------------ narration timing
-LINES = json.load(open(f"{PROJ}/vo/lines.json"))
+LINES = json.load(open(f"{PROJ}/{CFG.get('lines', 'vo/lines.json')}"))
 VO = CFG["vo"]                   # [{"file": "vo/l1.mp3", "at": speech onset in the output}]
 
 def wt(i, word, nth=0):
@@ -67,9 +69,11 @@ def build_elements():
     # store
     E.append(El(st("É A ÚLTIMA", "black", 150), W / 2, 500, max(T(2, "é"), T_CUT + 0.03), T_S2 - 0.04, "slam", 0.18, dur_out=0.08))
     E.append(El(st("SEMANA!", "black", 240, R.YEL, maxw=1000), W / 2, 715, T(2, "semana"), T_S2 - 0.04, "slam", 0.18, dur_out=0.08))
-    E.append(El(st("ÚLTIMA", "black", 200), W / 2, 520, max(T(3, "última"), T_S2 + 0.03), 9.0, "slam", 0.18))
-    E.append(El(R.pill("CHAMADA", 130), W / 2, 735, T(3, "chamada"), 9.0, "pop", 0.22))
-    E.append(El(st("PROS MÓVEIS DO MD", "bold", 64, tracking=8), W / 2, 905, T(3, "móveis"), 9.0, "rise", 0.22))
+    o = INTRO - 0.12
+    E.append(El(st("ÚLTIMA", "black", 200), W / 2, 500, max(T(3, "última"), T_S2 + 0.03), o, "slam", 0.18))
+    E.append(El(R.pill("CHAMADA", 130), W / 2, 712, T(3, "chamada"), o, "pop", 0.22))
+    E.append(El(st("PROS MÓVEIS DA", "bold", 60, tracking=8), W / 2, 872, T(3, "móveis"), o, "rise", 0.22))
+    E.append(El(st(CFG.get("store_name", CFG["store"]), "black", 112, R.YEL, maxw=920), W / 2, 975, T(3, "md"), o, "pop", 0.2))
     # data credit required by the Copernicus licence, small, bottom-left, while the map is on screen
     cr = st(CFG.get("credit", "Imagem: Copernicus Sentinel-2 (2026) • Relevo: Copernicus DEM"), "med", 22,
             (235, 235, 235), shadow=0.8)
@@ -235,7 +239,20 @@ def frame(fly, i):
     if i < NF_INTRO:
         t = i / FPS
         return flight_frame(fly, t) if t < T_CUT else store_frame(t)
-    return R.frame_at((TAIL_F0 + i - NF_INTRO) / FPS)
+    canvas = R.frame_at((TAIL_F0 + i - NF_INTRO) / FPS)
+    for el in END_ELS: el.draw(canvas, i / FPS)
+    return canvas
+
+def tail_to_out(t_tail): return t_tail - TAIL_F0 / FPS + INTRO
+
+def build_end():
+    """Store sign-off under the offer panel of the end card."""
+    t0 = tail_to_out(R.word_time("Garanta")) + 0.55
+    name = R.pill(CFG.get("store_name", CFG["store"]), 70, padx=40)
+    where = R.sprite_text(CFG.get("store_place", CFG["city"].upper()), "bold", 34, (255, 255, 255), tracking=10, shadow=0.8)
+    return [R.El(name, W / 2, 1560, t0, NF / FPS + 1, "pop", 0.24),
+            R.El(where, W / 2, 1650, t0 + 0.12, NF / FPS + 1, "rise", 0.24)]
+END_ELS = build_end() if CFG.get("store_name") else []
 
 def free_shots(t_intro, t_tail):
     for s in STORE:
@@ -331,7 +348,7 @@ def make_audio():
     intro = np.stack([voice, voice], 1) + music * duck[:, None]
 
     from scipy.io import wavfile
-    sr, tail = wavfile.read(os.path.join(HERE, "..", "mesas", "build", "mix.wav"))
+    sr, tail = wavfile.read(os.path.join(HERE, "..", "mesas", CFG.get("tail_mix", "build/mix.wav")))
     tail = tail.astype(np.float64)[int(round(TAIL_F0 / FPS * sr)):]
     a = np.sqrt(np.mean(intro[seg] ** 2)); b = np.sqrt(np.mean(tail[: int(3.5 * sr)] ** 2))
     intro *= b / a

@@ -26,10 +26,16 @@ imagens da loja.
    - `date` e `fill_date`: datas sem nuvem no catálogo do Sentinel-2;
    - `script`.
 2. Baixe os dados: `python3 fetch_data.py projects/<nome>.json`.
-3. Gere as falas em `projects/<nome>/vo/`:
-   - crie l1..l4.mp3 com edge-tts;
-   - rode a transcrição para criar `lines.json`, com os tempos de cada palavra;
+3. Gere as falas em `projects/<nome>/vo/` com `voice.py` (voz aberta Qwen3-TTS, Apache 2.0, bem mais
+   natural que a voz da Microsoft):
+   - use `design` com o roteiro inteiro;
+   - use `clone` para as frases curtas, na mesma voz;
+   - rode a transcrição para criar `lines_q.json`, com o início e os tempos de cada palavra;
    - ajuste `vo[].at`, o instante em que cada fala começa.
+
+   Escreva a marca do jeito que se fala ("Eme Dê Móveis Store") e os números por extenso.
+   A voz humana de verdade continua sendo a melhor opção. Se o cliente ou a agência gravar as
+   frases no WhatsApp, é só trocar os arquivos q1..q4.
 4. Ajuste os textos e as cenas da loja em `compose.py`:
    - `build_elements`, para os textos;
    - `STORE`, para as cenas.
@@ -51,3 +57,4 @@ O voo leva cerca de 1,5 s por quadro com 4 núcleos. O vídeo inteiro de 20 s sa
   - emenda com o anúncio das mesas;
   - trilha e mixagem final.
 - `synth.py`: instrumentos da trilha, com o mesmo timbre do anúncio das mesas.
+- `voice.py`: locução com voz aberta. Pode desenhar uma voz nova por descrição ou clonar essa voz para outras frases.
