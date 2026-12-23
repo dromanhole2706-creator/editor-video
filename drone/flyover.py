@@ -169,7 +169,8 @@ class Flyover:
         a0, a1 = P.get("a0", 205), P.get("a1", 170)
         if t <= t_fly:
             u = ease_in_out(t / t_fly)
-            ud = 0.15 * (t / t_fly) + 0.85 * u            # keep some speed at both ends
+            lin = P.get("lin", 0.15)
+            ud = lin * (t / t_fly) + (1 - lin) * u        # keep some speed at both ends
             dist = math.exp(math.log(d0) + (math.log(d1) - math.log(d0)) * ud)
             elev = e0 + (e1 - e0) * ease_in_out(t / t_fly) ** 0.8
             az = a0 + (a1 - a0) * u

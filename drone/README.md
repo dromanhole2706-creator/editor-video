@@ -59,3 +59,37 @@ O voo leva cerca de 1,5 s por quadro com 4 núcleos. O vídeo inteiro de 20 s sa
 - `synth.py`: instrumentos da trilha, com o mesmo timbre do anúncio das mesas.
 - `voice.py`: locução com voz aberta. Pode desenhar uma voz nova por descrição ou clonar essa voz para outras frases.
 - `assemble_voice.py`: corta uma tomada contínua nas falas do vídeo e prepara as falas da abertura e do final.
+
+## Modelo 2: "do planeta ao cliente" (`compose2.py`)
+Primeiro uso: Villaggio Veneto, Pindorama (`projects/pindorama_vv.json`). Sai em `out/pindorama_vv_9x16.mp4`.
+
+O vídeo segue esta ordem:
+1. A Terra vista do espaço (NASA Blue Marble).
+2. A câmera desce até a cidade (mosaico regional Sentinel-2) e entrega para o voo 3D de drone.
+3. O pino cai no cliente.
+4. Entram os trechos reais do cliente, com uma faixa de informação embaixo. A faixa também esconde
+   legenda queimada nos vídeos de Instagram.
+5. Cartão final com o logo.
+
+Tudo é configurado pelo JSON do projeto, sem mexer em código:
+- `globe`: duração da abertura (`T`), ponto inicial e intensidade das nuvens.
+- `path`: o voo de drone, como no modelo 1. `lin` controla a velocidade no começo.
+- `brand`: cores, sigla do pino e logo (PNG com fundo branco).
+- `voice`: a tomada única da locução e onde cada trecho dela entra no vídeo (`[início, fim, em]`).
+- `clips`: os trechos reais. Para cada um: arquivo, segundo de início, tempo no vídeo, zoom, enquadramento,
+  título e subtítulo da faixa, e `tag` (ex.: "MAQUETE").
+- `texts`: os letreiros. Os tempos podem ser números ou uma palavra da locução, ex.
+  `{"w": "especial"}`; o letreiro entra quando a palavra é dita.
+- `end`: o cartão final.
+
+Passos para um cliente novo:
+1. Copie o JSON e troque `name`, `center` e `target` (lat/lon do Google Maps) e `epsg`.
+2. Baixe os dados: `python3 fetch_data.py projects/<nome>.json`, depois
+   `python3 fetch_region.py projects/<nome>.json 3.0 <de> <até>` (o mosaico regional, uns 5 min).
+3. Gere a locução numa tomada só com `../veneto/gen_takes.py roteiro.txt pasta sementes...`, escolha a melhor
+   e marque os cortes em `voice.phrases`. Os tempos de cada palavra são calculados e guardados ao lado da
+   tomada (`.words.json`).
+4. Confira com `--stills` e rode o vídeo inteiro. São uns 25 min para 23 s.
+
+A Blue Marble é de domínio público (crédito em `assets/CREDITS.md`). Credite no vídeo: "Imagens: NASA Blue
+Marble • Copernicus Sentinel-2 (2026) • Relevo: Copernicus DEM". O `compose2.py` já põe esse crédito.

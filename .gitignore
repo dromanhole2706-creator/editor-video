@@ -13,3 +13,6 @@ drone/projects/*/data/
 drone/projects/*/build/
 drone/out/
 drone/data/
+veneto/vo/takes/*
+!veneto/vo/takes/take_s12.wav
+!veneto/vo/takes/take_s12.wav.words.json

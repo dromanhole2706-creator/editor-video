@@ -1,0 +1,444 @@
+{
+ "name": "pindorama_vv",
+ "city": "Pindorama",
+ "region_label": "PINDORAMA E REGIÃO",
+ "store": "VILLAGGIO VENETO",
+ "center": [
+  -21.17775,
+  -48.91374
+ ],
+ "target": [
+  -21.17775,
+  -48.91374
+ ],
+ "target_note": "PROVISÓRIO: área de terraplenagem nova a NO de Pindorama, junto à estrada de Catanduva, achada na imagem Sentinel-2 de 04/11/2026. Confirmar com o link do Google Maps do loteamento.",
+ "epsg": 32722,
+ "date": "2026-11-04",
+ "fill_date": "2026-10-20",
+ "path": {
+  "t_fly": 4.6,
+  "t_dive": 0.9,
+  "d0": 72000,
+  "e0": 88.5,
+  "a0": 200,
+  "d1": 4500,
+  "e1": 31,
+  "a1": 300,
+  "d2": 600,
+  "e2": 58,
+  "fov": 60,
+  "fov_dive": 76,
+  "lin": 0.35
+ },
+ "store_name": "VILLAGGIO VENETO",
+ "store_place": "PINDORAMA • SP",
+ "globe": {
+  "T": 4.2,
+  "xfade": 0.35
+ },
+ "dur": 23.2,
+ "brand": {
+  "accent": [
+   0,
+   140,
+   69
+  ],
+  "accent2": [
+   206,
+   43,
+   55
+  ],
+  "ink": [
+   17,
+   19,
+   18
+  ],
+  "gold": [
+   200,
+   168,
+   100
+  ],
+  "pin_label": "VV",
+  "logo": "../../veneto/assets/logo_vv_white.png"
+ },
+ "credit": "Imagens: NASA Blue Marble • Copernicus Sentinel-2 (2026) • Relevo: Copernicus DEM",
+ "footage_note": "IMAGENS REAIS DO EMPREENDIMENTO",
+ "voice": {
+  "take": "../../veneto/vo/takes/take_s12.wav",
+  "prompt": "Villaggio Veneto, loteamento fechado, Pindorama, beach tennis.",
+  "phrases": [
+   [
+    0.0,
+    2.95,
+    0.15
+   ],
+   [
+    3.22,
+    7.38,
+    3.3
+   ],
+   [
+    7.4,
+    9.84,
+    7.45
+   ],
+   [
+    9.95,
+    11.7,
+    9.95
+   ],
+   [
+    12.0,
+    17.05,
+    11.95
+   ],
+   [
+    17.4,
+    20.0,
+    17.25
+   ],
+   [
+    20.3,
+    22.4,
+    20.05
+   ]
+  ]
+ },
+ "pin": {
+  "at": 4.85
+ },
+ "clips": [
+  {
+   "src": "../../veneto/src/v3.mp4",
+   "from": 12.2,
+   "t0": 9.35,
+   "t1": 10.85,
+   "zoom": [
+    1.04,
+    1.12
+   ],
+   "cx": 360,
+   "cy": 520,
+   "title": "LOTEAMENTO FECHADO",
+   "sub": "VILLAGGIO VENETO • PINDORAMA",
+   "title_t1": 11.85,
+   "flash": 0.85
+  },
+  {
+   "src": "../../veneto/src/v3.mp4",
+   "from": 6.6,
+   "t0": 10.85,
+   "t1": 11.85,
+   "zoom": [
+    1.06,
+    1.12
+   ],
+   "cx": 360,
+   "cy": 500,
+   "flash": 0.25
+  },
+  {
+   "src": "../../veneto/src/v3.mp4",
+   "from": 4.15,
+   "t0": 11.85,
+   "t1": 13.35,
+   "zoom": [
+    1.04,
+    1.1
+   ],
+   "cx": 360,
+   "cy": 500,
+   "title": "PORTARIA 24 HORAS",
+   "sub": "SEGURANÇA PRA SUA FAMÍLIA",
+   "flash": 0.3
+  },
+  {
+   "src": "../../veneto/src/v2.mp4",
+   "from": 40.0,
+   "t0": 13.35,
+   "t1": 14.85,
+   "zoom": [
+    1.4,
+    1.46
+   ],
+   "cx": 360,
+   "cy": 605,
+   "title": "QUADRA DE TÊNIS",
+   "sub": "LAZER COMPLETO",
+   "flash": 0.2,
+   "tag": "MAQUETE"
+  },
+  {
+   "src": "../../veneto/src/v2.mp4",
+   "from": 41.3,
+   "t0": 14.85,
+   "t1": 15.85,
+   "zoom": [
+    1.4,
+    1.46
+   ],
+   "cx": 360,
+   "cy": 605,
+   "title": "BEACH TENNIS",
+   "sub": "LAZER COMPLETO",
+   "flash": 0.2,
+   "tag": "MAQUETE"
+  },
+  {
+   "src": "../../veneto/src/v1.mp4",
+   "from": 20.15,
+   "t0": 15.85,
+   "t1": 17.35,
+   "zoom": [
+    1.04,
+    1.1
+   ],
+   "cx": 360,
+   "cy": 520,
+   "title": "PISTA DE CAMINHADA",
+   "sub": "LAZER COMPLETO",
+   "flash": 0.2
+  },
+  {
+   "src": "../../veneto/src/v3.mp4",
+   "from": 26.0,
+   "t0": 17.35,
+   "t1": 19.85,
+   "zoom": [
+    1.04,
+    1.12
+   ],
+   "cx": 360,
+   "cy": 500,
+   "title": "CONDIÇÃO ESPECIAL",
+   "sub": "SÓ ATÉ O FIM DO ANO",
+   "flash": 0.35
+  },
+  {
+   "src": "../../veneto/src/v3.mp4",
+   "from": 39.15,
+   "t0": 19.85,
+   "t1": 23.3,
+   "zoom": [
+    1.04,
+    1.1
+   ],
+   "cx": 360,
+   "cy": 560
+  }
+ ],
+ "texts": [
+  {
+   "text": "VOCÊ DE",
+   "font": "bold",
+   "size": 64,
+   "tracking": 12,
+   "y": 380,
+   "in": 0.0,
+   "out": 2.12,
+   "anim": "slam0"
+  },
+  {
+   "text": "PINDORAMA",
+   "font": "black",
+   "size": 176,
+   "y": 530,
+   "maxw": 980,
+   "in": 0.0,
+   "out": 2.12,
+   "anim": "slam0"
+  },
+  {
+   "text": "E REGIÃO",
+   "pill": true,
+   "size": 84,
+   "y": 700,
+   "in": {
+    "w": "região",
+    "n": 0,
+    "d": 0.0
+   },
+   "out": 2.12,
+   "fill": "accent",
+   "color": "white"
+  },
+  {
+   "text": "JÁ FICOU",
+   "font": "black",
+   "size": 150,
+   "y": 470,
+   "in": {
+    "w": "já",
+    "n": 0,
+    "d": 0.0
+   },
+   "out": 3.45
+  },
+  {
+   "text": "SABENDO?",
+   "font": "black",
+   "size": 180,
+   "y": 650,
+   "color": "gold",
+   "in": {
+    "w": "sabendo",
+    "n": 0,
+    "d": 0.0
+   },
+   "out": 3.45
+  },
+  {
+   "text": "Villaggio Veneto",
+   "font": "serif_it",
+   "size": 150,
+   "y": 400,
+   "maxw": 990,
+   "in": {
+    "w": "világio",
+    "n": 0,
+    "d": 0.0
+   },
+   "out": 7.62,
+   "anim": "rise"
+  },
+  {
+   "text": "LOTEAMENTO FECHADO",
+   "font": "bold",
+   "size": 50,
+   "tracking": 14,
+   "y": 528,
+   "color": "gold",
+   "in": {
+    "w": "loteamento",
+    "n": 0,
+    "d": 0.0
+   },
+   "out": 7.62,
+   "anim": "rise"
+  },
+  {
+   "text": "ALTO PADRÃO",
+   "pill": true,
+   "size": 84,
+   "y": 628,
+   "in": {
+    "w": "alto",
+    "n": 0,
+    "d": 0.0
+   },
+   "out": 7.62,
+   "fill": "accent",
+   "color": "white"
+  },
+  {
+   "text": "CONDIÇÃO",
+   "font": "black",
+   "size": 150,
+   "y": 400,
+   "in": {
+    "w": "condição",
+    "n": 0,
+    "d": 0.0
+   },
+   "out": 9.3,
+   "anim": "slam"
+  },
+  {
+   "text": "ESPECIAL",
+   "font": "black",
+   "size": 176,
+   "y": 575,
+   "color": "gold",
+   "in": {
+    "w": "especial",
+    "n": 0,
+    "d": 0.0
+   },
+   "out": 9.3,
+   "anim": "slam"
+  },
+  {
+   "text": "DE FIM DE ANO",
+   "pill": true,
+   "size": 104,
+   "y": 560,
+   "in": 9.38,
+   "out": 9.98,
+   "fill": "accent",
+   "color": "white",
+   "anim": "slam"
+  },
+  {
+   "text": "UM NEGÓCIO",
+   "font": "black",
+   "size": 140,
+   "y": 470,
+   "in": {
+    "w": "um",
+    "n": 0,
+    "d": 0.0
+   },
+   "out": 11.82,
+   "anim": "slam"
+  },
+  {
+   "text": "ARRASADOR!",
+   "font": "black",
+   "size": 186,
+   "y": 650,
+   "color": "gold",
+   "maxw": 1000,
+   "in": {
+    "w": "arrasador",
+    "n": 0,
+    "d": 0.0
+   },
+   "out": 11.82,
+   "anim": "slam"
+  },
+  {
+   "text": "MAS CORRE!",
+   "font": "black",
+   "size": 176,
+   "y": 500,
+   "in": {
+    "w": "corre",
+    "n": 0,
+    "d": 0.0
+   },
+   "out": 19.8,
+   "anim": "slam"
+  },
+  {
+   "text": "SÓ ATÉ O FIM DO ANO",
+   "pill": true,
+   "size": 76,
+   "y": 680,
+   "in": {
+    "w": "só",
+    "n": 0,
+    "d": 0.0
+   },
+   "out": 19.8,
+   "fill": "accent2",
+   "color": "white"
+  }
+ ],
+ "end": {
+  "t0": 19.85,
+  "card_y": 740,
+  "pill": "CONDIÇÃO ESPECIAL DE FIM DE ANO",
+  "pill_size": 50,
+  "pill_y": 1250,
+  "headline": "VEM CONHECER!",
+  "headline_in": {
+   "w": "vem",
+   "n": 0,
+   "d": 0.0
+  },
+  "headline_y": 1385,
+  "headline_size": 120,
+  "place": "LOTEAMENTO FECHADO • PINDORAMA-SP",
+  "place_y": 1505
+ }
+}

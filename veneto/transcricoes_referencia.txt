@@ -1,0 +1,44 @@
+===== v1
+[  0.1] Venha conhecer o Villaggio Veneto e fazer um tour no nosso carro elétrico exclusivo para visita.
+[  6.5] Plantão de vendas todos os dias até dia 20 de dezembro.
+[ 11.0] Com preços promocionais de relançamento.
+[ 14.0] Villaggio Veneto, a tranquilidade da Itália, em Pindorama.
+===== v2
+[  2.0] Pessoal, esse é o loteamento de alto padrão Villaggio Veneto, aonde você será feliz.
+[  9.1] Venha comigo, vou explicar algo sobre o projeto.
+[ 12.0] Aqui na área da frente, nós temos uma área familiar, ou seja, aqui está equipado com mercado 24 horas, academia, vestiário, playground,
+[ 22.4] pista de caminhada, pista de patins, espaço mulher, espaço pet, portaria 24 horas e muralha paulista, integrada com a polícia militar.
+[ 34.6] Na área do fundo do loteamento, aqui nós temos quadra poliesportiva, quadra de tênis, beach tennis, vôlei de areia, área gourmet, academia ao ar livre,
+[ 46.0] jogo de bocha, 1 quilômetro de pista de caminhada e vestiário, arborismo.
+[ 52.4] Completo para você ser feliz nesse lindo lugar.
+[ 56.2] Venha, plantão de vendas, sábado e domingo.
+[ 59.6] Aguardo você e sua família.
+[ 61.5] Venha conhecer o loteamento de alto padrão em Pindorama.
+[ 65.9] A tua família.
+===== v3
+[  0.0] Você é de Catanduva e está pensando em construir? Então preste atenção nessa opção.
+[  3.9] O Villaggio Veneto fica a apenas 5 km de Catanduva.
+[  7.6] É pertinho de verdade, com acesso fácil e toda a estrutura de um condomínio fechado.
+[ 11.6] Aqui você encontra segurança, portaria 24 horas, monitoramento por câmeras, além de uma estrutura completa de lazer.
+[ 17.9] Quadra de beach tennis, quadra poliesportiva, pista de caminhada, academia e até mercado de conveniência 24 horas.
+[ 24.3] E o melhor, as obras estão avançando.
+[ 26.3] Com o asfalto já feito, há rotatórias de acesso em processo de finalização e as áreas comuns entrando em fase de acabamento.
+[ 32.8] Se você quer construir em um lugar completo, seguro, pertinho de Catanduva, me chama que eu te mostro o Villaggio Veneto.
+===== v4
+[  0.0] Ouvinte da Nativa, você terá R$ 2.500,00 de desconto e escritura gratuita.
+[  9.7] Boa tarde, Sr. Roberto.
+[ 10.8] Boa tarde, Sr. João.
+[ 11.6] E aqui está vendendo um pedacinho da Itália?
+[ 13.9] Mas que pedacinho da Itália?
+[ 16.5] Esse é o loteamento de alto padrão em Pindorama, com charme totalmente italiano.
+[ 22.4] Sr. Roberto, eu ouvi falar na Nativa que quem comprar um terreno aqui tem um desconto, isso é verdade?
+[ 27.4] Correto, Sr. João.
+[ 28.4] E que desconto? Você chegando aqui, dizendo que é ouvinte da Nativa, você terá R$ 2.500,00 de desconto e escritura gratuita.
+[ 36.9] Não perca essa oportunidade. Até o dia 20 de 12, últimas promoções. Venha!
+[ 42.6] Mamma mia, que beleza! Vamos lá, Robertinho, vou escolher o meu lá.
+[ 51.7] Esse aqui mesmo, Sr. Robertinho, esse aqui que eu vou ficar, vamos?
+[ 57.0] Gostei demais disso aqui, muito bom.
+[ 59.5] Excelente escolha, Sr. João.
+[ 60.8] Meus parabéns, você fez um excelente negócio.
+[ 63.3] E você que está aí, não perca também essa oportunidade.
+[ 66.4] Venha aqui receber um excelente desconto, porque aqui a Nativa FM é parceira nossa.
